@@ -21,6 +21,13 @@ Or serve the files using any static hosting provider, including GitHub Pages.
 
 All four starter listings are illustrative, not active inventory. Coordinates and commute are demonstration values. No scraping, accounts, AI APIs, or automatic geocoding. Leaflet and map tiles require internet access; other functions work locally. Data stays in this browser, not synced to GitHub. Export before clearing browser data.
 
+## v0.2
+- English / Simplified Chinese switch (browser preference persisted); saved user data is unchanged.
+- Discover: 11 provider-linked housing leads and 11 housing directory links, manually reviewed 2026-12-12.
+- Import a lead to the personal shortlist via a review form. Starting prices, fees and availability must be verified by the renter. Unknown fees and area stay unknown and are not estimated.
+- No scraping, no live inventory or booking integrations. Every lead links to its original provider.
+- Known monthly cost may exclude unreported fees or utilities.
+
 ## Next
 - JSON import and CSV export; cloud storage/auth.
 - Permissioned listing imports and multilingual field extraction.

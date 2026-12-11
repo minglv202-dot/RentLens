@@ -6,3 +6,4 @@ test('price-only score favors cheaper listings',()=>{const w={price:100,location
 test('missing values and zero weights',()=>{assert.equal(score({...demo[0],commute:null},{price:0,location:100,energy:0,space:0}),null);assert.equal(score(demo[0],{price:0,location:0,energy:0,space:0}),null)});
 test('insert and update',()=>{const p={...demo[0],id:'new'};assert.equal(saveListing(demo,p).length,5);assert.equal(saveListing(demo,{...demo[0],rent:900})[0].rent,900)});
 test('reject missing coords, invalid URL and negative cost',()=>{for(const p of [{lat:null},{url:'javascript:alert(1)'},{rent:-1}])assert.throws(()=>validate({...demo[0],...p}))});
+test('unknown fees/area can remain unknown',()=>{const p={...demo[0],fees:null,area:null};assert.equal(validate(p),p);assert.equal(fixedCost(p),p.rent);assert.equal(score(p,{price:0,location:0,energy:0,space:100}),null)});
