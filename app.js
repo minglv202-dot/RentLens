@@ -1,6 +1,6 @@
-import {translate} from './i18n.js';
-import {sources,leads,checked} from './resources.js';
-import {demo,statuses,epcs,initialWeights,fixedCost,monthlyCost,score,filterListings,saveListing} from './model.js';
+import {translate} from './i18n.js?v=0.2.1';
+import {sources,leads,checked} from './resources.js?v=0.2.1';
+import {demo,statuses,epcs,initialWeights,fixedCost,monthlyCost,score,filterListings,saveListing} from './model.js?v=0.2.1';
 const $=id=>document.getElementById(id), key='rentlens-v01';
 let lang='en';try{lang=localStorage.getItem('rentlens-language')??(navigator.language.startsWith('zh')?'zh':'en')}catch{}
 if(lang!=='zh')lang='en';
