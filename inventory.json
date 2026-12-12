@@ -38,7 +38,8 @@
     ],
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22023790",
     "checked": "2026-12-13",
-    "epc": "A"
+    "epc": "A",
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "imm-22053680",
@@ -60,7 +61,8 @@
     "info": [
       "单人附费 €195，双人 €245，家庭 €295。2027 年 2–8 月短租。",
       "Charges €195 solo, €245 for two, €295 family. Feb–Aug 2027 only."
-    ]
+    ],
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "kot-13889",
@@ -124,7 +126,8 @@
     "checked": "2026-12-13",
     "parking": 100,
     "epc": "A",
-    "advance": true
+    "advance": true,
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "kot-11378",
@@ -168,7 +171,8 @@
     ],
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21971947",
     "checked": "2026-12-13",
-    "advance": true
+    "advance": true,
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "imm-22052746",
@@ -188,7 +192,8 @@
       "lift"
     ],
     "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22052746",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "kot-11572",
@@ -229,7 +234,8 @@
     ],
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
     "checked": "2026-12-13",
-    "epc": "C"
+    "epc": "C",
+    "rentChecked": "2026-12-13"
   },
   {
     "id": "imm-21960476",

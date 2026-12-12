@@ -38,3 +38,24 @@ All four starter listings are illustrative, not active inventory. Coordinates an
 - JSON import and CSV export; cloud storage/auth.
 - Permissioned listing imports and multilingual field extraction.
 - Verified geocoding and routing; calibrated cost and recommendation models.
+
+## v0.6 data refresh
+
+The workflow runs at 05:17 UTC daily and supports manual dispatch on main.
+The Python 3.12 job uses public pages without AI credentials. Run
+`python -m unittest discover -s scripts` for offline tests. In a disposable
+checkout, `python scripts/check_rentals.py` performs network requests and
+rewrites the two JSON catalogs and review-queue.json. No automatic deletions.
+
+* rentChecked records a price match. checked still means a broader source review.
+* Known KU Leuven apartments use section-scoped rent, deposit and advance rules.
+  Immoweb (including Living Stone) uses individual ads. Two residence parsers
+  handle Regina Mundi and De Flint. Unsupported sources need periodic review.
+* Failed reads never refresh prices. Large changes and linked costs require
+  review. The daily batch prioritizes recent reports, discrepancies and old
+  checks. Immoweb search links are candidates only. An external weekly ChatGPT
+  task reviews up to 12 items, including a rotating discovery task when needed.
+  reviewed.json stores the last attempt date and report count keyed by listing ID.
+  The workflow does not invoke that task. Forks must arrange their own review.
+* The published app reads main with a bundled fallback. Bot commits can leave
+  the Pages snapshot behind. A later successful regular build refreshes it.

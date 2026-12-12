@@ -11,6 +11,7 @@ function availability(item) {
   const label = item.flag==='option' ? local('预订中','Under option') : item.flag==='redirect' ? local('原链接失效，待核实','Link redirected, verify') : count >= 3 ? local('可能已租出','Possibly rented') :
     count || stale(date) ? local('待核实','Verify availability') : '';
   return '<p class="fine">' + esc(date) + ' · ' + local('查阅来源','Source checked') +
+    (item.rentChecked ? '<br>'+local('租金核对 ','Rent checked ')+esc(item.rentChecked) : '') +
     (label ? ' · <strong>' + label + '</strong>' : '') +
     (count ? ' (' + count + local(' 人反馈',' reports') + ')' : '') + '</p>';
 }
@@ -379,10 +380,24 @@ for (const id of ['query','budget','type','bedrooms','favorites','provider']) $(
 localizedControls();
 render();
 
-fetch('./residences.json', {cache:'no-cache'}).then(r=>r.json()).then(data=>{
+// Scheduled bot commits can precede the Pages build. Prefer main and retain the bundled snapshot.
+async function readCatalog(file) {
+  const sources = location.hostname === 'minglv202-dot.github.io'
+    ? ['https://raw.githubusercontent.com/minglv202-dot/RentLens/main/', './'] : ['./'];
+  for (const root of sources) {
+    try {
+      const response = await fetch(root+file,{cache:'no-cache',signal:AbortSignal.timeout(7000)});
+      if (!response.ok) continue;
+      const data=await response.json();
+      if (Array.isArray(data) && data.length && data.every(row=>row && typeof row.id==='string' && Number.isFinite(row.rent))) return data;
+    } catch { /* try the bundled snapshot */ }
+  }
+  throw Error('Catalog unavailable');
+}
+readCatalog('residences.json').then(data=>{
   leads.push(...data);
 }).catch(()=>{ inventoryFailed=true; }).finally(render);
-fetch('./inventory.json', {cache:'no-cache'}).then(r => r.json()).then(data => {
+readCatalog('inventory.json').then(data => {
   leads.unshift(...data.map(row => ({type:'Apartment', provider:'Zimmo', starting:false, fees:null,...row})));
 }).catch(() => { inventoryFailed = true; }).finally(render);
 
