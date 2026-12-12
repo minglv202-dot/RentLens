@@ -1,3 +1,18 @@
+import {reports, stale, reportURL} from './availability.js?v=040';
+let counts = new Map();
+let inventoryFailed = false;
+let feedbackFailed = false;
+const local = (zh, en) => lang === 'zh' ? zh : en;
+function availability(item) {
+  if (!item.public) return '';
+  const count = counts.get(item.id) || 0;
+  const date = item.checked || checked;
+  const label = count >= 3 ? local('可能已租出','Possibly rented') :
+    count || stale(date) ? local('待核实','Verify availability') : '';
+  return '<p class="fine">' + esc(date) + ' · ' + local('查阅来源','Source checked') +
+    (label ? ' · <strong>' + label + '</strong>' : '') +
+    (count ? ' (' + count + local(' 人反馈',' reports') + ')' : '') + '</p>';
+}
 import {translate} from './i18n.js?v=030';
 import {sources, leads, checked} from './resources.js?v=030';
 import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=030';
@@ -86,7 +101,7 @@ function visibleRows() {
     bedrooms: parseInt($('bedrooms').value, 10) || 0, favorites: $('favorites').checked
   }, item => [nameOf(item), addressOf(item), t(typeOf(item))].join(' '));
   if (sortByScore) items.sort((a, b) => (matchScore(b) ?? -1) - (matchScore(a) ?? -1));
-  return items;
+  return items.sort((a,b) => Number(counts.get(a.id)>=3) - Number(counts.get(b.id)>=3));
 }
 
 function card(item) {
@@ -98,7 +113,7 @@ function card(item) {
       <button class="icon-button" data-action="favorite" data-id="${esc(item.id)}" aria-pressed="${item.favorite}"
         title="${esc(favoriteLabel)}" aria-label="${esc(favoriteLabel + ' · ' + nameOf(item))}">${item.favorite ? '★' : '☆'}</button>
     </div>
-    <span class="tag">${esc(sourceOf(item))}</span>
+    <span class="tag">${esc(sourceOf(item))}</span>${availability(item)}
     <p class="price">${esc(formatRent(item))} <small class="fine">${display('/ month')}</small></p>
     <p class="fine">${display('Known monthly cost')} · ${esc(formatCost(item))}</p>
     <p class="fine">${display(typeOf(item))} · ${esc(formatArea(item))}${item.bedrooms ? ' · ' + item.bedrooms + ' ' + display('bed') : ''}</p>
@@ -111,7 +126,9 @@ function card(item) {
 }
 function render() {
   const items = visibleRows();
-  $('count').textContent = t('listingCount').replace('{n}', items.length);
+  $('count').textContent = t('listingCount').replace('{n}', items.length)
+    + (inventoryFailed ? local(' · 扩展房源加载失败',' · Extra listings unavailable') : '')
+    + (feedbackFailed ? local(' · 反馈暂不可用',' · Reports unavailable') : '');
   $('results').innerHTML = items.length ? `<div class="cards">${items.map(card).join('')}</div>`
     : `<p class="empty">${display('No matching listings. Adjust filters or add a home.')}</p>`;
   $('compareBar').hidden = selected.size === 0;
@@ -139,7 +156,10 @@ function details(item) {
   const localFields = item.public ? [] : [['Progress', t(item.status || 'Saved')], ['Viewing date / time', item.viewing?.replace('T', ' ') || '—'], ['Notes', item.notes || '—']];
   const definitions = [...facts(item), ...localFields].map(([key, value]) => `<dt>${display(key)}</dt><dd>${esc(value)}</dd>`).join('');
   showDialog(nameOf(item), `<p class="fine">${esc(addressOf(item))}</p><dl class="detail-grid">${definitions}</dl>
-    ${item.public ? `<p class="fine">${display(item.note)} · ${display('Source checked')} ${checked}</p>` : ''}
+    ${item.public ? `<p class="fine">${item.provider === 'Zimmo' ? local('挂牌价格，费用与空房情况请向出租方确认。','Advertised rent. Confirm costs and availability with the provider.') : display(item.note)}</p>
+    ${availability(item)}
+    <a target="_blank" rel="noopener noreferrer" href="${esc(reportURL(item.id))}">${local('反馈已不可租 ↗','Report unavailable ↗')}</a>
+    <p class="fine">${local('需登录 GitHub，反馈和用户名公开。请保留标题，勿填个人信息。近 14 天内 3 个不同账号反馈后标记为可能已租出。','Requires GitHub. Username and report are public. Keep the title and omit personal details. Three distinct accounts in 14 days flag a possible rental.')}</p>` : ''}
     <div class="actions">${originalLink(item.url)}
     ${item.public ? '' : `<button data-action="edit" data-id="${esc(item.id)}">${display('Edit')}</button>
       <button data-action="delete" data-id="${esc(item.id)}">${display('Delete')}</button>`}
@@ -294,3 +314,25 @@ $('clearCompare').onclick = () => { selected.clear(); render(); };
 for (const id of ['query','budget','type','bedrooms','favorites']) $(id).addEventListener('input', render);
 localizedControls();
 render();
+
+fetch('./inventory.json', {cache:'no-cache'}).then(r => r.json()).then(data => {
+  leads.unshift(...data.map(row => ({...row, type:'Apartment', provider:'Zimmo', starting:false, fees:null})));
+}).catch(() => { inventoryFailed = true; }).finally(render);
+
+async function refreshReports() {
+  const issues = [];
+  try {
+    for (let page=1; page<=10; page++) {
+      const response = await fetch('https://api.github.com/repos/minglv202-dot/RentLens/issues?state=open&per_page=100&sort=created&direction=desc&page=' + page, {referrerPolicy:'no-referrer'});
+      if (!response.ok) throw Error();
+      const batch = await response.json();
+      issues.push(...batch);
+      if (batch.length < 100 || stale(batch.at(-1).created_at)) break;
+      if (page === 10) throw Error();
+    }
+    counts = reports(issues);
+    feedbackFailed = false;
+  } catch { feedbackFailed = true; }
+  render();
+}
+refreshReports();

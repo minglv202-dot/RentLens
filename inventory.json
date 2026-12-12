@@ -1,0 +1,352 @@
+[
+  {
+    "id": "zim-KARD3",
+    "name": "Monseigneur van Waeyenberghlaan 4 bus 0202",
+    "address": "3000 Leuven",
+    "rent": 1250,
+    "bedrooms": 2,
+    "area": 85,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KARD3",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-KG0JT",
+    "name": "Lepelstraat 62 bus 1",
+    "address": "3000 Leuven",
+    "rent": 925,
+    "bedrooms": 1,
+    "area": 64,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KG0JT",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTNCS",
+    "name": "Jan Stasstraat 22 bus 322",
+    "address": "3000 Leuven",
+    "rent": 725,
+    "bedrooms": 1,
+    "area": 16,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTNCS",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTD7I",
+    "name": "Marrainenplein 16 bus 0204",
+    "address": "3000 Leuven",
+    "rent": 1450,
+    "bedrooms": 2,
+    "area": 100,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTD7I",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTN20",
+    "name": "Fonteinstraat 137 bus 0403",
+    "address": "3000 Leuven",
+    "rent": 1300,
+    "bedrooms": 2,
+    "area": 89,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTN20",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LT2B6",
+    "name": "Rijschoolstraat 1 bus 11",
+    "address": "3000 Leuven",
+    "rent": 1400,
+    "bedrooms": 2,
+    "area": 112,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LT2B6",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTLM3",
+    "name": "Diestsestraat 217 bus 0101",
+    "address": "3000 Leuven",
+    "rent": 1400,
+    "bedrooms": 2,
+    "area": 103,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTLM3",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTKV6",
+    "name": "Vaartkom 35 bus 0403",
+    "address": "3000 Leuven",
+    "rent": 1450,
+    "bedrooms": 2,
+    "area": 125,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTKV6",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTKE4",
+    "name": "Vital Decosterstraat 50 bus 0403",
+    "address": "3000 Leuven",
+    "rent": 1580,
+    "bedrooms": 3,
+    "area": 145,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTKE4",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LRX6E",
+    "name": "Rapengang 24 bus 4",
+    "address": "3000 Leuven",
+    "rent": 990,
+    "bedrooms": 2,
+    "area": 45,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LRX6E",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-KLBWX",
+    "name": "Arnould Nobelstraat 15 bus 0302",
+    "address": "3000 Leuven",
+    "rent": 1450,
+    "bedrooms": 2,
+    "area": 82,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KLBWX",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTIC9",
+    "name": "Kortestraat 5 bus 0201",
+    "address": "3000 Leuven",
+    "rent": 975,
+    "bedrooms": 1,
+    "area": 41,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTIC9",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTHWQ",
+    "name": "Prosper Poulletlaan 5 bus 05.09",
+    "address": "3000 Leuven",
+    "rent": 820,
+    "bedrooms": 1,
+    "area": 31,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHWQ",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LSXM6",
+    "name": "Naamsestraat 89 bus 0301",
+    "address": "3000 Leuven",
+    "rent": 1395,
+    "bedrooms": 2,
+    "area": 88,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LSXM6",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTHBE",
+    "name": "Bondgenotenlaan 154 bus 03.01",
+    "address": "3000 Leuven",
+    "rent": 905,
+    "bedrooms": 1,
+    "area": 67,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHBE",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTHB6",
+    "name": "Maria Theresiastraat 126 bus 02.03",
+    "address": "3000 Leuven",
+    "rent": 745,
+    "bedrooms": 1,
+    "area": 37,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHB6",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTHAI",
+    "name": "Slachthuislaan 14 bus 0101",
+    "address": "3000 Leuven",
+    "rent": 850,
+    "bedrooms": 1,
+    "area": 20,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHAI",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTH8S",
+    "name": "Maria-Theresiastraat 63B bus 25",
+    "address": "3000 Leuven",
+    "rent": 780,
+    "bedrooms": 1,
+    "area": 41,
+    "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTH8S",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTJDN",
+    "name": "Geldenaaksebaan 316",
+    "address": "3001 Heverlee",
+    "rent": 2000,
+    "bedrooms": 3,
+    "area": 113,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTJDN",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTE5O",
+    "name": "Naamsesteenweg",
+    "address": "3001 Leuven",
+    "rent": 1450,
+    "bedrooms": 3,
+    "area": 150,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTE5O",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LIJLC",
+    "name": "Naamsesteenweg 43 bus 0303",
+    "address": "3001 Heverlee",
+    "rent": 995,
+    "bedrooms": 2,
+    "area": 65,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LIJLC",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-KDBF5",
+    "name": "Kardinaal Mercierlaan 59 bus 0302",
+    "address": "3001 Heverlee",
+    "rent": 595,
+    "bedrooms": 1,
+    "area": 29,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KDBF5",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LTAZP",
+    "name": "Burgem. Stanislas De Rijcklaan 28 bus 0201",
+    "address": "3001 Heverlee",
+    "rent": 760,
+    "bedrooms": 1,
+    "area": 30,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTAZP",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-KJ6VU",
+    "name": "Heidelaan 51",
+    "address": "3001 Heverlee",
+    "rent": 800,
+    "bedrooms": 1,
+    "area": 42,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KJ6VU",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LT8ZL",
+    "name": "Middelweg 42 bus 0503",
+    "address": "3001 Heverlee",
+    "rent": 900,
+    "bedrooms": 2,
+    "area": 94,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT8ZL",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LT5MO",
+    "name": "Tervuursevest 21 bus 1903",
+    "address": "3001 Heverlee",
+    "rent": 1400,
+    "bedrooms": 2,
+    "area": 72,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT5MO",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LT2R8",
+    "name": "Tervuursevest 21 bus 1704",
+    "address": "3001 Heverlee",
+    "rent": 995,
+    "bedrooms": 1,
+    "area": 55,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT2R8",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LT1KR",
+    "name": "Tiensesteenweg 172 bus 0301",
+    "address": "3001 Heverlee",
+    "rent": 1050,
+    "bedrooms": 2,
+    "area": 52,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT1KR",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LSYM2",
+    "name": "Leeuwerikenstraat 25 bus 0204",
+    "address": "3001 Heverlee",
+    "rent": 1220,
+    "bedrooms": 1,
+    "area": 84,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSYM2",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LFON1",
+    "name": "Kardinaal Mercierlaan 68 bus 0401",
+    "address": "3001 Heverlee",
+    "rent": 1400,
+    "bedrooms": 2,
+    "area": 135,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LFON1",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LSWUV",
+    "name": "Burgem. Stanislas De Rijcklaan 60 bus 0102",
+    "address": "3001 Heverlee",
+    "rent": 1250,
+    "bedrooms": 2,
+    "area": 89,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWUV",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LSWH0",
+    "name": "Celestijnenlaan 5 bus 0402",
+    "address": "3001 Heverlee",
+    "rent": 1300,
+    "bedrooms": 3,
+    "area": 104,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWH0",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LS2BF",
+    "name": "Tervuursevest 15",
+    "address": "3001 Heverlee",
+    "rent": 800,
+    "bedrooms": 1,
+    "area": 34,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LS2BF",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LLIQ3",
+    "name": "Wijngaardlaan 17 bus 0401",
+    "address": "3001 Heverlee",
+    "rent": 1100,
+    "bedrooms": 3,
+    "area": 110,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LLIQ3",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "zim-LQNVL",
+    "name": "Pakenstraat 4 bus 2",
+    "address": "3001 Heverlee",
+    "rent": 950,
+    "bedrooms": 2,
+    "area": 55,
+    "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LQNVL",
+    "checked": "2026-12-13"
+  }
+]
