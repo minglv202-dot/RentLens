@@ -1,0 +1,329 @@
+[
+  {
+    "id": "regina",
+    "name": "Regina Mundi",
+    "address": "Janseniusstraat 38, Leuven",
+    "type": "Student room",
+    "provider": "Studentcomfort",
+    "rent": 405,
+    "starting": true,
+    "fees": 100,
+    "area": 10,
+    "bedrooms": 1,
+    "url": "https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/",
+    "note": "Provider reports semester 2 (2026–27); check individual room.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "olympus",
+    "name": "Olympus",
+    "address": "Blijde Inkomststraat 110–116, Leuven",
+    "type": "Student room",
+    "provider": "Studentcomfort",
+    "rent": 595,
+    "starting": true,
+    "fees": null,
+    "area": null,
+    "bedrooms": 1,
+    "url": "https://www.studentcomfort.be/en/aanbod/blijde-inkomststraat-110-116/",
+    "note": "Provider reports semester 2 (2026–27); check individual room.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "diest195",
+    "name": "Diestsestraat Studios",
+    "address": "Diestsestraat 195C, Leuven",
+    "type": "Studio",
+    "provider": "Studentcomfort",
+    "rent": 815,
+    "starting": true,
+    "fees": null,
+    "area": null,
+    "bedrooms": 1,
+    "url": "https://www.studentcomfort.be/en/aanbod/diestestraat-195c-studio/",
+    "note": "Provider reports semester 2 (2026–27); check individual room.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "eliana",
+    "name": "Eliana",
+    "address": "Tiensevest 37, Leuven",
+    "type": "Apartment",
+    "provider": "Studentcomfort",
+    "rent": 1250,
+    "starting": true,
+    "fees": null,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.studentcomfort.be/en/aanbod/tiensevest-37-residentie-eliana/",
+    "note": "Availability varies; check the residence page.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "flint",
+    "name": "De Flint",
+    "address": "Leuven",
+    "type": "Student room",
+    "provider": "Wilgimmo",
+    "rent": 454,
+    "starting": true,
+    "fees": null,
+    "area": null,
+    "bedrooms": 1,
+    "url": "https://www.wilgimmo.be/en/residence/de-flint",
+    "note": "Almost fully booked in source; enquire first.",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "parijs",
+    "name": "Parijsstraat apartments",
+    "address": "Parijsstraat 72A, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1340,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1340,
+    "features": [
+      "furnished",
+      "lift"
+    ],
+    "includedAdvance": 155,
+    "advanceKeys": [
+      "water",
+      "electricity",
+      "heating"
+    ],
+    "optionalParking": 126,
+    "info": [
+      "水电暖预付款按实际用量在退租时结算，多退少补。适合有 1–2 个孩子的家庭，4 号公寓限 1 个孩子。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "Water, power and heating are reconciled against usage at move-out. For families with 1–2 children (one in unit 4). 3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "ladeuze",
+    "name": "Ladeuzeplein 30 · 3",
+    "address": "Ladeuzeplein 30, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1390,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1390,
+    "features": [
+      "furnished",
+      "hot"
+    ],
+    "includedAdvance": 100,
+    "advanceKeys": [
+      "water",
+      "electricity"
+    ],
+    "info": [
+      "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "minder1",
+    "name": "Minderbroedersstraat 8A-0401",
+    "address": "Minderbroedersstraat 8A, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1150,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 1,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1150,
+    "features": [
+      "furnished"
+    ],
+    "info": [
+      "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "minder2",
+    "name": "Minderbroedersstraat 8A-0301",
+    "address": "Minderbroedersstraat 8A, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1340,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1340,
+    "features": [
+      "furnished"
+    ],
+    "info": [
+      "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "minder3",
+    "name": "Minderbroedersstraat 8B",
+    "address": "Minderbroedersstraat 8B, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1465,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 3,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1465,
+    "features": [
+      "furnished"
+    ],
+    "info": [
+      "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "hogeschool",
+    "name": "Hogeschoolplein apartment",
+    "address": "Hogeschoolplein 3, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1216,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 1,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1216,
+    "features": [
+      "furnished",
+      "bath"
+    ],
+    "info": [
+      "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。一间卧室，另有开放式工作区。",
+      "3–11 months. Common area cleaning included. Shared laundry costs extra. One bedroom plus an open workspace."
+    ]
+  },
+  {
+    "id": "ladeuze1",
+    "name": "Ladeuzeplein 30 · 1",
+    "address": "Ladeuzeplein 30, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1445,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1445,
+    "features": [
+      "furnished",
+      "hot"
+    ],
+    "includedAdvance": 100,
+    "advanceKeys": [
+      "water",
+      "electricity"
+    ],
+    "info": [
+      "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "ladeuze2",
+    "name": "Ladeuzeplein 30 · 2",
+    "address": "Ladeuzeplein 30, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1445,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 2,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1445,
+    "features": [
+      "furnished",
+      "hot"
+    ],
+    "includedAdvance": 100,
+    "advanceKeys": [
+      "water",
+      "electricity"
+    ],
+    "info": [
+      "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  },
+  {
+    "id": "minder0201",
+    "name": "Minderbroedersstraat 8A-0201",
+    "address": "Minderbroedersstraat 8A, Leuven",
+    "type": "Apartment",
+    "provider": "KU Leuven",
+    "rent": 1465,
+    "starting": false,
+    "fees": 0,
+    "area": null,
+    "bedrooms": 3,
+    "url": "https://www.kuleuven.be/residenties/apartments/overview",
+    "note": "Eligibility and individual availability apply; see university conditions.",
+    "checked": "2026-12-13",
+    "bills": "rrrr",
+    "bundle": true,
+    "deposit": 1465,
+    "features": [
+      "furnished"
+    ],
+    "info": [
+      "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
+      "3–11 months. Common area cleaning included. Shared laundry costs extra."
+    ]
+  }
+]

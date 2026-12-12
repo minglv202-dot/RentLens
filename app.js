@@ -15,7 +15,8 @@ function availability(item) {
     (count ? ' (' + count + local(' 人反馈',' reports') + ')' : '') + '</p>';
 }
 import {translate} from './i18n.js?v=050';
-import {sources, leads, checked} from './resources.js?v=050';
+import {sources, checked} from './resources.js?v=051';
+const leads=[];
 import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=050';
 import {asPublicLead, filterCatalog, propertyTypes, restoreSaved, typeOf} from './catalog.js?v=050';
 
@@ -72,7 +73,7 @@ const formatArea = item => item.area == null ? unknown() : item.area + ' m²';
 const formatRent = item => euro(item.rent) + (item.starting ? ' ' + t('and up') : '');
 const pending = () => local('待与房东确认','Confirm with landlord');
 const money = v => v == null ? pending() : euro(v);
-const formatCost = p => complete(p) ? euro(monthlyCost(p)) + (p.advance ? local('（含预付）',' incl. advance') : '') : pending();
+const formatCost = p => complete(p) ? euro(monthlyCost(p)) + ((p.advance || p.includedAdvance) ? local('（含预付）',' incl. advance') : '') : pending();
 const base = p => p.bundle ? local('打包价，未拆分','Bundled, no breakdown') : formatRent(p);
 const perks = {
   bath:['独立卫浴','Private bathroom','M3 13h18l-2 6H5z M6 13V5a3 3 0 0 1 6 0 M10 6h4 M7 19v2 M17 19v2'],
@@ -96,6 +97,7 @@ function icons(p) {
   return list.length ? '<div class="perks">'+list.map(([zh,en,path])=>`<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${local(zh,en)}</span>`).join('')+'</div>' : '';
 }
 function bill(p,k,i) {
+  if(p.advanceKeys?.includes(k)) return local('含在预付款中，按用量结算','Included in advance, metered');
   if(p.utilities!=null) return local('见合计','See combined amount');
   if(p[k]!=null) return euro(p[k]);
   return ({r:local('已含在租金中','Included in rent'),f:local('已含在附费中','Included in charges'),s:local('另付，金额待确认','Separate, amount pending')})[p.bills?.[i]] || pending();
@@ -177,13 +179,16 @@ function showDialog(title, body) {
   $('tools').open = false;
   $('dialogTitle').textContent = title;
   $('dialogContent').innerHTML = body;
+  $('dialogContent').scrollTop=0;
   if (!$('dialog').open) $('dialog').showModal();
 }
 function facts(item) {
   return [
-    ['Rent', base(item)],['Bundled rent',item.bundle?formatRent(item):'—'], ['Monthly charges', money(item.fees)+(item.advance?local('（预付）',' (advance)'):'')],
+    ['Rent', base(item)],['Bundled rent',item.bundle?formatRent(item):'—'], [local('已含预付款（不另加）','Advance already included'),item.includedAdvance ? euro(item.includedAdvance):'—'],
+    ['Monthly charges', money(item.fees)+(item.advance?local('（预付）',' (advance)'):'')],
     ...keys.map((k,i)=>[k,bill(item,k,i)]),
     ['Combined utilities',item.utilities==null?'—':euro(item.utilities)],
+    [local('可选车位（视空位）','Optional parking if available'),item.optionalParking?euro(item.optionalParking)+t('/ month'):'—'],
     ['Mandatory parking',item.parking==null?'—':euro(item.parking)],
     ['Known subtotal',euro(monthlyCost(item))+(item.starting?' +':'')],
     ['Monthly cost',formatCost(item)],['Deposit',money(item.deposit)],
@@ -195,7 +200,7 @@ function facts(item) {
 }
 function details(item) {
   const localFields = item.public ? [] : [['Progress', t(item.status || 'Saved')], ['Viewing date / time', item.viewing?.replace('T', ' ') || '—'], ['Notes', item.notes || '—']];
-  const definitions = [...facts(item), ...localFields].map(([key, value]) => `<dt>${display(key)}</dt><dd>${esc(value)}</dd>`).join('');
+  const definitions = [...facts(item), ...localFields].filter(([,v])=>v!=='—').map(([key, value]) => `<dt>${display(key)}</dt><dd>${esc(value)}</dd>`).join('');
   showDialog(nameOf(item), `<p class="fine">${esc(addressOf(item))}</p>${icons(item)}<dl class="detail-grid">${definitions}</dl>
     ${item.public ? `<p class="fine">${!item.note ? local('挂牌价格，费用与空房情况请向出租方确认。','Advertised rent. Confirm costs and availability with the provider.') : display(item.note)}</p>
     ${availability(item)}
@@ -344,6 +349,18 @@ function itemAction(event) {
 
 $('results').onclick = itemAction;
 $('dialogContent').onclick = itemAction;
+const modal=$('dialog');
+function outside(event) {
+  const box=modal.getBoundingClientRect();
+  return event.target===modal && (event.clientX<box.left || event.clientX>box.right ||
+    event.clientY<box.top || event.clientY>box.bottom);
+}
+let beganOutside=false;
+modal.addEventListener('pointerdown', event=>{beganOutside=outside(event);});
+modal.addEventListener('click', event=>{
+  if(beganOutside && outside(event) && !$('listingForm')) modal.close();
+  beganOutside=false;
+});
 $('closeDialog').onclick = () => $('dialog').close();
 $('dialog').addEventListener('close', () => { if (map) { map.remove(); map = undefined; } });
 $('language').onclick = () => {
@@ -362,6 +379,9 @@ for (const id of ['query','budget','type','bedrooms','favorites','provider']) $(
 localizedControls();
 render();
 
+fetch('./residences.json', {cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  leads.push(...data);
+}).catch(()=>{ inventoryFailed=true; }).finally(render);
 fetch('./inventory.json', {cache:'no-cache'}).then(r => r.json()).then(data => {
   leads.unshift(...data.map(row => ({type:'Apartment', provider:'Zimmo', starting:false, fees:null,...row})));
 }).catch(() => { inventoryFailed = true; }).finally(render);

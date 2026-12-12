@@ -1,7 +1,9 @@
+import {readFileSync} from 'node:fs';
+const leads=JSON.parse(readFileSync('residences.json'));
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {demo} from '../model.js';
-import {leads} from '../resources.js';
+
 import {asPublicLead, filterCatalog, hasPartialCost, restoreSaved} from '../catalog.js';
 
 test('migration hides untouched demo rows and keeps actual user records and edits', () => {

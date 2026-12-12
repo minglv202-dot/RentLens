@@ -9,3 +9,15 @@ test('bundles, incomplete bills, parking and deposit',()=>{
  const r={...q,water:10,internet:30,electricity:50,heating:0};
  assert.ok(complete(r));assert.equal(subtotal(r),1485);
 });
+import {readFileSync} from 'node:fs';
+test('university rent already includes utilities; deposit and optional parking excluded',()=>{
+ const rows=JSON.parse(readFileSync('residences.json')).filter(p=>p.provider==='KU Leuven');
+ const p=rows.find(p=>p.id==='parijs');
+ assert.equal(p.includedAdvance,155);
+ assert.equal(p.optionalParking,126);
+ for(const item of rows){
+   assert.ok(complete(item));
+   assert.equal(item.deposit,item.rent);
+   assert.equal(subtotal(item),item.rent);
+ }
+});

@@ -88,3 +88,10 @@ thead { background: var(--soft) }
 .costbox div{display:flex;justify-content:space-between;gap:8px}
 .costbox b{text-align:right;font-weight:600}
 .costbox div:first-child{color:var(--green)}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:88dvh}
+.dialog-head{flex:none;align-items:center;margin:0;padding:10px 16px;border-bottom:1px solid var(--line);background:white}
+.dialog-head h2{margin:0;max-height:18dvh;overflow:auto}
+.dialog-head button{flex:none;width:44px;height:44px;font-size:1.55rem}
+#dialogContent{overflow:auto;overscroll-behavior:contain;padding:16px;min-height:0}
+.detail-grid{grid-template-columns:fit-content(43%) minmax(0,1fr)}
+.detail-grid dt{overflow-wrap:anywhere}
