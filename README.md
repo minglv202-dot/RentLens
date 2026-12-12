@@ -28,6 +28,12 @@ All four starter listings are illustrative, not active inventory. Coordinates an
 - No scraping, no live inventory or booking integrations. Every lead links to its original provider.
 - Known monthly cost may exclude unreported fees or utilities.
 
+## v0.3
+- A unified catalog displays provider-linked leads and browser-local listings with shared filters, favorites and comparison.
+- A comparison tray opens after selecting two or more listings. Starting prices and incomplete monthly costs are marked separately.
+- New visitors see the public leads. Existing personal records and edited demo records are retained. The app preserves favorites in the current browser profile.
+- The **More options** menu contains the map, scoring and export. Use a personal listing's details to edit its viewing schedule and progress.
+
 ## Next
 - JSON import and CSV export; cloud storage/auth.
 - Permissioned listing imports and multilingual field extraction.

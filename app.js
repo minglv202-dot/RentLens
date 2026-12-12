@@ -1,61 +1,296 @@
-import {translate} from './i18n.js?v=0.2.1';
-import {sources,leads,checked} from './resources.js?v=0.2.1';
-import {demo,statuses,epcs,initialWeights,fixedCost,monthlyCost,score,filterListings,saveListing} from './model.js?v=0.2.1';
-const $=id=>document.getElementById(id), key='rentlens-v01';
-let lang='en';try{lang=localStorage.getItem('rentlens-language')??(navigator.language.startsWith('zh')?'zh':'en')}catch{}
-if(lang!=='zh')lang='en';
-const t=k=>translate(lang,k);
-const displayName=p=>p.id?.startsWith('demo-')?t(p.name):p.name;
-const displayAddress=p=>p.id?.startsWith('demo-')?t(p.address):p.address;
-let resourceQuery='',resourceType='';
+import {translate} from './i18n.js?v=030';
+import {sources, leads, checked} from './resources.js?v=030';
+import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=030';
+import {asPublicLead, filterCatalog, hasPartialCost, propertyTypes, restoreSaved, typeOf} from './catalog.js?v=030';
 
-function load(){try{return JSON.parse(localStorage.getItem(key))??structuredClone(demo)}catch{return structuredClone(demo)}}
-let rows=load(), weights={...initialWeights}, tab='list', selected=new Set(), map=null, editing=null;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const euro=x=>new Intl.NumberFormat(lang==='zh'?'zh-CN':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
-const store=()=>{try{localStorage.setItem(key,JSON.stringify(rows))}catch{alert(t('Browser storage unavailable. Export data to keep a copy.'))}};
-const opts=(list,current)=>list.map(x=>'<option value="'+esc(x)+'" '+(x===current?'selected':'')+'>'+esc(t(x))+'</option>').join('');
-function localize(){
- document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=lang==='zh'?'RentLens · 找到适合你的家':'RentLens · Find your fit';
- document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
- $('heroFirst').textContent=t('Find a place');$('heroSecond').textContent=t('that fits.');
- $('language').textContent=lang==='zh'?'EN':'中文';$('query').placeholder=t('Name or area');$('close').setAttribute('aria-label',t('Close'));
- for(const [id,list] of [['epc',epcs],['status',statuses]]){const val=$(id).value;$(id).innerHTML='<option value="">'+t('Any')+'</option>'+opts(list,val);$(id).value=val;}
- preferences(); render();
+const $ = id => document.getElementById(id);
+const listingKey = 'rentlens-v01';
+const favoriteKey = 'rentlens-public-favorites';
+const languageKey = 'rentlens-language';
+const preferenceKey = 'rentlens-preferences';
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
 }
-$('language').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('rentlens-language',lang)}catch{}localize()};
-$('discoverHero').onclick=()=>{tab='discover';render();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})};
-
-function preferences(){ $('weights').innerHTML=Object.entries(weights).map(([k,v])=>'<label class="weight"><span>'+t({price:'Price',location:'Commute',energy:'Energy efficiency',space:'Living space'}[k])+' <b id="w-'+k+'">'+v+'</b></span><input type="range" min="0" max="100" step="5" value="'+v+'" data-weight="'+k+'"></label>').join('');}
-function budget(){return Math.max(1,Number($('budget').value)||1600)}
-function visible(){return filterListings(rows,{query:'',budget:budget(),bedrooms:Number($('bedrooms').value),epc:$('epc').value,status:$('status').value,favorites:tab==='favorites'}).filter(p=>[p.name,p.address,displayName(p),displayAddress(p)].join(' ').toLowerCase().includes($('query').value.toLowerCase())).sort((a,b)=>$('sort').value==='cost'?monthlyCost(a)-monthlyCost(b):$('sort').value==='area'?b.area-a.area:(score(b,weights,budget())??-1)-(score(a,weights,budget())??-1))}
-function render(){if(map){map.remove();map=null}const vs=visible();$('compareCount').textContent=selected.size;$('stats').innerHTML=[['Saved listings',rows.length],['Shortlisted',rows.filter(p=>p.favorite).length],['Avg. known monthly cost',rows.length?euro(rows.reduce((s,p)=>s+monthlyCost(p),0)/rows.length):'—'],['Viewings booked',rows.filter(p=>p.status==='Viewing booked').length]].map(([k,v])=>'<div class="stat"><span>'+t(k)+'</span><strong>'+v+'</strong></div>').join('');$('filters').hidden=tab==='compare'||tab==='discover';document.querySelector('aside').hidden=tab==='discover';document.querySelector('.workspace').classList.toggle('wide',tab==='discover');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='discover'){discover();return}if(tab==='compare'){compare();return}if(tab==='map'){showMap(vs);return}
-$('content').innerHTML='<p class="muted">'+(lang==='zh'?'显示 '+vs.length+' / '+rows.length+' 套房源 · ':vs.length+' of '+rows.length+' listings · ')+t(tab==='favorites'?'Shortlist':'All listings')+'</p>'+(vs.length?'<div class="cards">'+vs.map(card).join('')+'</div>':'<div class="empty">'+t('No matching listings. Adjust filters or add a home.')+'</div>');}
-function card(p){let s=score(p,weights,budget());return '<article class="listing"><div class="listing-top"><span class="house" aria-hidden="true">⌂</span><button class="favorite" data-action="favorite" data-id="'+esc(p.id)+'" aria-label="'+t('Toggle shortlist')+'">'+(p.favorite?'★':'☆')+'</button></div><div class="listing-body"><div class="chips"><span class="chip">'+t(p.id?.startsWith('demo-')?'Demo listing':p.url?'Saved from source':'Personal listing')+'</span></div><h3>'+esc(displayName(p))+'</h3><p class="address">'+esc(displayAddress(p))+'</p><div class="cost">'+euro(monthlyCost(p))+' <small>'+t('/ month')+(p.utilities==null||p.fees==null?t(' · some costs unknown'):'')+'</small></div><p class="fine">'+t('Rent')+' '+euro(p.rent)+' + '+t('fees')+' '+(p.fees==null?t('Unknown'):euro(p.fees))+(p.utilities==null?'':' + '+t('utilities')+' '+euro(p.utilities))+'</p><div class="chips"><span class="chip">'+(p.area==null?t('Area unknown'):p.area+' m²')+'</span><span class="chip">'+p.bedrooms+' '+t('bed')+'</span><span class="chip">EPC '+esc(t(p.epc))+'</span><span class="chip">'+(p.commute==null?t('Commute unknown'):p.commute+' '+t('min'))+'</span></div><div class="score">'+t('Match')+' <div class="meter"><i style="width:'+(s??0)+'%"></i></div><b>'+(s??'—')+'</b></div><label>'+t('Progress')+'<select data-action="status" data-id="'+esc(p.id)+'">'+opts(statuses,p.status)+'</select></label>'+(p.viewing?'<p class="fine">'+t('Viewing:')+' '+esc(p.viewing.replace('T',' '))+'</p>':'')+(p.notes?'<p class="fine">'+esc(p.id?.startsWith('demo-')?t(p.notes):p.notes)+'</p>':'')+'<div class="actions"><button data-action="edit" data-id="'+esc(p.id)+'">'+t('Edit')+'</button><button data-action="compare" data-id="'+esc(p.id)+'" class="'+(selected.has(p.id)?'selected':'')+'">'+(selected.has(p.id)?t('✓ Selected'):t('Compare +'))+'</button><button data-action="delete" data-id="'+esc(p.id)+'">'+t('Delete')+'</button>'+(p.url&&/^https?:\/\//i.test(p.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">'+t('Source ↗')+'</a>':'')+'</div></div></article>';}
-
-function discover(){
- const root=$('content');
- root.innerHTML='<div class="discover-intro"><h2>'+t('Explore rental opportunities')+'</h2><p class="muted">'+t('These are source-linked leads, not guaranteed available units. Rates and availability may change; confirm on the original website. No live feed.')+'</p><p class="fine">'+t('Source checked')+' '+checked+' · '+leads.length+' '+t('Housing leads')+' · '+sources.length+' '+t('Rental resources')+'</p></div><div class="discover-controls"><label>'+t('Search')+'<input id="resourceQuery" placeholder="'+t('Search listings and resources')+'" value="'+esc(resourceQuery)+'"></label><label>'+t('All types')+'<select id="resourceType"><option value="">'+t('All types')+'</option>'+opts(['Student room','Studio','Apartment','University housing','Marketplace','Agency','Student residence'],resourceType)+'</select></label></div><div id="resourceResults"></div>';
- function results(){
- const q=resourceQuery.trim().toLowerCase(); const matches=x=>(!resourceType||x.type===resourceType)&&(!q||[x.name,x.address,x.provider,x.type,t(x.type),t(x.description)].join(' ').toLowerCase().includes(q));
- const ls=leads.filter(matches), ss=sources.filter(matches);
- const link=(x,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+t(label)+'</a>';
- $('resourceResults').innerHTML='<h2 class="resource-heading">'+t('Provider listing leads')+' ('+ls.length+')</h2>'+(ls.length?'<div class="resource-grid">'+ls.map(x=>'<article class="resource"><div class="chips"><span class="chip">'+esc(x.provider)+'</span><span class="chip">'+t(x.type)+'</span></div><h3>'+esc(x.name)+'</h3><p class="muted">'+esc(x.address)+'</p><div class="cost">'+(x.starting?t('From')+' ':'')+euro(x.rent)+' <small>'+t('/ month')+'</small></div><p class="fine">'+(x.fees!=null? t('fees')+' '+euro(x.fees)+' · ':'')+t('Fees: check source')+'</p><p class="muted">'+t(x.note)+'</p><div class="actions">'+link(x,'Open original ↗')+'<button data-action="import-lead" data-id="'+esc(x.id)+'">'+t('Add to my list')+'</button></div></article>').join('')+'</div>':'<div class="empty">'+t('No matching resources.')+'</div>')+'<h2 class="resource-heading">'+t('Verified source links')+' ('+ss.length+')</h2>'+(ss.length?'<div class="resource-grid">'+ss.map(x=>'<article class="resource"><span class="chip">'+t(x.type)+'</span><h3>'+esc(x.name)+'</h3><p class="muted">'+t(x.description)+'</p><div class="actions">'+link(x,'Open original ↗')+'</div></article>').join('')+'</div>':'<div class="empty">'+t('No matching resources.')+'</div>');
- }
- $('resourceQuery').oninput=e=>{resourceQuery=e.target.value;results()};
- $('resourceType').onchange=e=>{resourceType=e.target.value;results()};
- results();
+function persist(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch {
+    $('storageNotice').hidden = false;
+    $('storageNotice').textContent = t('Browser storage unavailable. Export data to keep a copy.');
+  }
+}
+function getLanguage() {
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (saved === 'en' || saved === 'zh') return saved;
+  } catch {}
+  return navigator.language.startsWith('zh') ? 'zh' : 'en';
 }
 
-function compare(){let ps=rows.filter(p=>selected.has(p.id));if(!ps.length){$('content').innerHTML='<div class="empty">'+t('Select listings with Compare + to see them side by side.')+'</div>';return}const metrics=[['Known monthly cost',p=>euro(monthlyCost(p))],['Rent + fees',p=>p.fees==null?t('Unknown'):euro(fixedCost(p))],['Utilities',p=>p.utilities==null?t('Unknown'):euro(p.utilities)],['Area',p=>(p.area==null?t('Area unknown'):p.area+' m²')],['Bedrooms',p=>p.bedrooms],['EPC',p=>t(p.epc)],['Commute',p=>p.commute==null?t('Unknown'):p.commute+' '+t('min')],['Match',p=>score(p,weights,budget())??'—'],['Status',p=>t(p.status)]];$('content').innerHTML='<div class="table-wrap"><table><thead><tr><th>'+t('Metric')+'</th>'+ps.map(p=>'<th>'+esc(displayName(p))+' <button data-action="compare" data-id="'+esc(p.id)+'" aria-label="'+t('Remove from comparison')+'">×</button></th>').join('')+'</tr></thead><tbody>'+metrics.map(([k,f])=>'<tr><th>'+t(k)+'</th>'+ps.map(p=>'<td>'+esc(f(p))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
-function showMap(ps){$('content').innerHTML='<h2>'+t('Explore your listings')+'</h2><p class="muted">'+t('Demo coordinates are approximate. Add verified coordinates in the listing editor to create a map pin.')+'</p><div id="mapCanvas"></div><div id="mapList">'+ps.map(p=>'<a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/search?query='+encodeURIComponent(p.address)+'">'+esc(displayName(p))+' · '+esc(displayAddress(p))+' ↗</a>').join('')+'</div>';if(!window.L){$('mapCanvas').innerHTML='<div class="empty">'+t('Interactive map offline. Open a listing address using the links below.')+'</div>';return}map=L.map('mapCanvas').setView([50.879,4.7],13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);let coords=[];ps.filter(p=>p.lat!=null&&p.lon!=null).forEach(p=>{coords.push([p.lat,p.lon]);L.marker([p.lat,p.lon]).addTo(map).bindPopup(esc(displayName(p))+' · '+euro(monthlyCost(p)));});if(coords.length>1)map.fitBounds(coords,{padding:[25,25],maxZoom:15});else if(coords.length)map.setView(coords[0],15);}
-const fields=[['name','Listing name','text'],['address','Address / area','text'],['rent','Rent (€)','number'],['fees','Monthly fees (€; optional)','number'],['utilities','Utilities (€; optional)','number'],['area','Area (m²; optional)','number'],['bedrooms','Bedrooms','number'],['epc','EPC','select'],['commute','Commute minutes (optional)','number'],['status','Progress','select'],['viewing','Viewing date / time','datetime-local'],['lat','Latitude (optional)','number'],['lon','Longitude (optional)','number'],['url','Source URL (optional)','url'],['notes','Notes','textarea']];
-function edit(p){editing=p?.id??null;const data=p??{bedrooms:1,epc:'Unknown',status:'Saved'};$('formTitle').textContent=p?.id?t('Edit listing'):t('Add listing');$('error').textContent='';$('fields').innerHTML=fields.map(([k,l,t])=>'<label class="'+(['address','url','notes'].includes(k)?'full':'')+'">'+translate(lang,l)+(t==='select'?'<select name="'+k+'">'+opts(k==='status'?statuses:epcs,data[k])+'</select>':t==='textarea'?'<textarea name="'+k+'">'+esc(data[k])+'</textarea>':'<input name="'+k+'" type="'+t+'" value="'+esc(data[k])+'" '+(t==='number'?'step="any"':'')+' '+(['name','address','rent','bedrooms'].includes(k)?'required':'')+'>')+'</label>').join('');$('editor').showModal();}
-$('listingForm').addEventListener('submit',e=>{e.preventDefault();let p=Object.fromEntries(new FormData(e.target));for(const k of ['rent','fees','area','bedrooms','utilities','commute','lat','lon'])p[k]=p[k]===''?null:Number(p[k]);p.id=editing??crypto.randomUUID();p.favorite=rows.find(r=>r.id===editing)?.favorite??false;try{rows=saveListing(rows,p);store();$('editor').close();if(tab==='discover'){tab='list';$('query').value='';}render()}catch(err){$('error').textContent=t(err.message)}});
-$('add').onclick=()=>edit();$('close').onclick=$('cancel').onclick=()=>$('editor').close();$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}};
-$('content').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;if(b.dataset.action==='import-lead'){const x=leads.find(x=>x.id===b.dataset.id);if(x){edit({name:x.name,address:x.address,rent:x.rent,fees:x.fees??'',area:x.area??'',bedrooms:x.bedrooms,epc:'Unknown',status:'Saved',url:x.url,notes:x.provider+' · '+t(x.note)+' '+t('Review the source before saving. Fill in exact rent, fees, size and other terms. Prefilled prices may be starting prices.')});}return}let p=rows.find(r=>r.id===b.dataset.id);if(!p)return;switch(b.dataset.action){case 'edit':edit(p);return;case 'favorite':p.favorite=!p.favorite;store();break;case 'compare':selected.has(p.id)?selected.delete(p.id):selected.add(p.id);break;case 'delete':if(!confirm(t('Delete this listing?')))return;rows=rows.filter(r=>r.id!==p.id);selected.delete(p.id);store();break;}render()});
-$('content').addEventListener('change',e=>{if(e.target.dataset.action==='status'){const p=rows.find(r=>r.id===e.target.dataset.id);if(p){p.status=e.target.value;store();render()}}});
-$('filters').addEventListener('input',render);$('weights').addEventListener('input',e=>{if(e.target.dataset.weight){weights[e.target.dataset.weight]=Number(e.target.value);$('w-'+e.target.dataset.weight).textContent=e.target.value;render()}});$('resetWeights').onclick=()=>{weights={...initialWeights};preferences();render()};
-$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='rentlens-listings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-localize();
+let lang = getLanguage();
+let personal = restoreSaved(read(listingKey, []));
+const savedFavorites = read(favoriteKey, []);
+const publicFavorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
+const savedPreferences = read(preferenceKey, {});
+let weights = {...initialWeights, ...savedPreferences.weights};
+let sortByScore = savedPreferences.sortByScore === true;
+const selected = new Set();
+let map;
+const t = key => translate(lang, key);
+const nameOf = item => item.id.startsWith('demo-') ? t(item.name) : item.name;
+const addressOf = item => item.id.startsWith('demo-') ? t(item.address) : item.address;
+const display = key => esc(t(key));
+const euro = n => new Intl.NumberFormat(lang === 'zh' ? 'zh-CN' : 'en-IE', {
+  style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2
+}).format(n);
+const unknown = () => t('Unknown');
+const sourceOf = item => item.public ? item.provider : t(item.id.startsWith('demo-') ? 'Demo listing' : 'Personal listing');
+const rows = () => [...personal, ...leads.map(lead => asPublicLead(lead, publicFavorites))];
+const budget = () => Number($('budget').value) > 0 ? Number($('budget').value) : Infinity;
+const matchScore = item => score(item, weights, Number.isFinite(budget()) ? budget() : 1400);
+const formatArea = item => item.area == null ? unknown() : item.area + ' m²';
+const formatRent = item => euro(item.rent) + (item.starting ? ' ' + t('and up') : '');
+const formatFee = value => value == null ? unknown() : euro(value);
+const formatCost = item => euro(monthlyCost(item)) + (item.starting ? ' ' + t('and up') : '')
+  + (hasPartialCost(item) ? ' · ' + t('Costs to verify') : '');
+const safeLink = url => /^https?:\/\//i.test(url ?? '');
+const options = (values, current) => values.map(value =>
+  `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${display(value || 'Any')}</option>`
+).join('');
+const originalLink = (url, label = 'Open original ↗') => safeLink(url)
+  ? `<a class="link-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${display(label)}</a>` : '';
+
+function localizedControls() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = 'RentLens · ' + t('Leuven rentals');
+  document.querySelectorAll('[data-t]').forEach(node => { node.textContent = t(node.dataset.t); });
+  $('language').textContent = lang === 'zh' ? 'EN' : '中文';
+  $('closeDialog').setAttribute('aria-label', t('Close'));
+  $('query').placeholder = t('Name or area');
+  $('budget').placeholder = t('Any');
+  $('type').innerHTML = options(['', ...propertyTypes], $('type').value);
+  $('bedrooms').innerHTML = options(['', '1+', '2+', '3+'], $('bedrooms').value);
+  $('sourceList').innerHTML = sources.map(source => `<article>
+    <h3><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)} ↗</a></h3>
+    <p class="fine">${display(source.description)}</p>
+  </article>`).join('');
+}
+
+function visibleRows() {
+  const items = filterCatalog(rows(), {
+    query: $('query').value, budget: budget(), type: $('type').value,
+    bedrooms: parseInt($('bedrooms').value, 10) || 0, favorites: $('favorites').checked
+  }, item => [nameOf(item), addressOf(item), t(typeOf(item))].join(' '));
+  if (sortByScore) items.sort((a, b) => (matchScore(b) ?? -1) - (matchScore(a) ?? -1));
+  return items;
+}
+
+function card(item) {
+  const compared = selected.has(item.id);
+  const favoriteLabel = t(item.favorite ? 'Remove favorite' : 'Add favorite');
+  return `<article class="card">
+    <div class="card-top">
+      <div><h2>${esc(nameOf(item))}</h2><p class="fine">${esc(addressOf(item))}</p></div>
+      <button class="icon-button" data-action="favorite" data-id="${esc(item.id)}" aria-pressed="${item.favorite}"
+        title="${esc(favoriteLabel)}" aria-label="${esc(favoriteLabel + ' · ' + nameOf(item))}">${item.favorite ? '★' : '☆'}</button>
+    </div>
+    <span class="tag">${esc(sourceOf(item))}</span>
+    <p class="price">${esc(formatRent(item))} <small class="fine">${display('/ month')}</small></p>
+    <p class="fine">${display('Known monthly cost')} · ${esc(formatCost(item))}</p>
+    <p class="fine">${display(typeOf(item))} · ${esc(formatArea(item))}${item.bedrooms ? ' · ' + item.bedrooms + ' ' + display('bed') : ''}</p>
+    ${sortByScore ? `<p class="fine">${display('Match')} · ${matchScore(item) ?? '—'}</p>` : ''}
+    <div class="actions">
+      <button data-action="compare" data-id="${esc(item.id)}" aria-pressed="${compared}">${display(compared ? '✓ Selected' : 'Add to compare')}</button>
+      <button data-action="details" data-id="${esc(item.id)}">${display('View details')}</button>
+    </div>
+  </article>`;
+}
+function render() {
+  const items = visibleRows();
+  $('count').textContent = t('listingCount').replace('{n}', items.length);
+  $('results').innerHTML = items.length ? `<div class="cards">${items.map(card).join('')}</div>`
+    : `<p class="empty">${display('No matching listings. Adjust filters or add a home.')}</p>`;
+  $('compareBar').hidden = selected.size === 0;
+  document.body.classList.toggle('has-selection', selected.size > 0);
+  $('compareCount').textContent = t('selectedCount').replace('{n}', selected.size);
+  $('compareHint').textContent = selected.size < 2 ? t('Pick one more listing') : '';
+  $('openCompare').disabled = selected.size < 2;
+}
+
+function showDialog(title, body) {
+  $('tools').open = false;
+  $('dialogTitle').textContent = title;
+  $('dialogContent').innerHTML = body;
+  if (!$('dialog').open) $('dialog').showModal();
+}
+function facts(item) {
+  return [
+    ['Rent', formatRent(item)], ['Monthly fees', formatFee(item.fees)], ['Utilities', formatFee(item.utilities)],
+    ['Known monthly cost', formatCost(item)], ['Property type', t(typeOf(item))], ['Bedrooms', item.bedrooms ?? unknown()],
+    ['Area', formatArea(item)], ['EPC', t(item.epc || 'Unknown')],
+    ['Commute', item.commute == null ? unknown() : item.commute + ' ' + t('min')], ['Source', sourceOf(item)]
+  ];
+}
+function details(item) {
+  const localFields = item.public ? [] : [['Progress', t(item.status || 'Saved')], ['Viewing date / time', item.viewing?.replace('T', ' ') || '—'], ['Notes', item.notes || '—']];
+  const definitions = [...facts(item), ...localFields].map(([key, value]) => `<dt>${display(key)}</dt><dd>${esc(value)}</dd>`).join('');
+  showDialog(nameOf(item), `<p class="fine">${esc(addressOf(item))}</p><dl class="detail-grid">${definitions}</dl>
+    ${item.public ? `<p class="fine">${display(item.note)} · ${display('Source checked')} ${checked}</p>` : ''}
+    <div class="actions">${originalLink(item.url)}
+    ${item.public ? '' : `<button data-action="edit" data-id="${esc(item.id)}">${display('Edit')}</button>
+      <button data-action="delete" data-id="${esc(item.id)}">${display('Delete')}</button>`}
+    </div>`);
+}
+
+function comparison() {
+  const items = rows().filter(item => selected.has(item.id));
+  if (items.length < 2) return;
+  const columns = items.map(facts);
+  const body = columns[0].map(([key], index) => `<tr><th scope="row">${display(key)}</th>${
+    columns.map(col => `<td>${esc(col[index][1])}</td>`).join('')}</tr>`).join('');
+  showDialog(t('Compare listings'), `<div class="table-wrap" tabindex="0"><table>
+    <thead><tr><th scope="col">${display('Metric')}</th>${items.map(item => `<th scope="col">${esc(nameOf(item))}</th>`).join('')}</tr></thead>
+    <tbody>${body}</tbody></table></div><p class="fine">${display('budgetNote')}</p>`);
+}
+
+const fields = [
+  ['name', 'Listing name', 'text', true], ['address', 'Address / area', 'text', true],
+  ['type', 'Property type', 'select', false, propertyTypes],
+  ['rent', 'Rent (€)', 'number', true], ['fees', 'Monthly fees (€; optional)', 'number'],
+  ['utilities', 'Utilities (€; optional)', 'number'], ['area', 'Area (m²; optional)', 'number'],
+  ['bedrooms', 'Bedrooms', 'number', true], ['epc', 'EPC', 'select', false, epcs],
+  ['commute', 'Commute minutes (optional)', 'number'],
+  ['status', 'Progress', 'select', false, statuses], ['viewing', 'Viewing date / time', 'datetime-local'],
+  ['lat', 'Latitude (optional)', 'number'], ['lon', 'Longitude (optional)', 'number'],
+  ['url', 'Source URL (optional)', 'url'], ['notes', 'Notes', 'textarea']
+];
+function editor(item = null) {
+  const data = item ?? {type: 'Unknown', bedrooms: 1, epc: 'Unknown', status: 'Saved'};
+  function field([key, label, type, required, values]) {
+    const value = key === 'type' && item ? typeOf(item) : data[key];
+    let input;
+    if (type === 'select') input = `<select name="${key}">${options(values, value)}</select>`;
+    else if (type === 'textarea') input = `<textarea name="${key}" rows="3">${esc(value)}</textarea>`;
+    else input = `<input name="${key}" type="${type}" value="${esc(value)}"
+      ${required ? 'required' : ''} ${type === 'number' ? 'step="any"' : ''}>`;
+    return `<label class="${['address','url','notes'].includes(key) ? 'full' : ''}">${display(label)}${input}</label>`;
+  }
+  showDialog(t(item ? 'Edit listing' : 'Add listing'), `<form id="listingForm">
+    <div class="form-grid">${fields.map(field).join('')}</div>
+    <p id="formError" class="error" role="alert"></p>
+    <button class="primary" type="submit">${display('Save listing')}</button></form>`);
+  $('listingForm').onsubmit = event => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget));
+    for (const [key,,type] of fields) if (type === 'number') form[key] = form[key] === '' ? null : Number(form[key]);
+    form.name = form.name.trim();
+    form.address = form.address.trim();
+    const updated = {...item, ...form, id: item?.id ?? crypto.randomUUID(), favorite: item?.favorite ?? false};
+    try {
+      personal = saveListing(personal, updated);
+      persist(listingKey, personal);
+      $('dialog').close();
+      render();
+    } catch (error) {
+      $('formError').textContent = t(error.message);
+    }
+  };
+}
+
+function preferences() {
+  const labels = {price:'Price', location:'Commute', energy:'Energy efficiency', space:'Living space'};
+  showDialog(t('Scoring settings'), `<p class="fine">${display('Scores are preference-based, not market valuations. Unknown EPC or commute factors are excluded; missing utilities are not estimated.')}</p>
+    <label class="check"><input id="sortByScore" type="checkbox" ${sortByScore ? 'checked' : ''}>${display('Sort by match')}</label>
+    <div class="form-grid">${Object.entries(labels).map(([key, label]) => `<label>${display(label)}
+      <input type="range" min="0" max="100" step="5" data-weight="${key}" value="${weights[key]}">
+      <output>${weights[key]}</output></label>`).join('')}</div>
+    <button id="resetWeights">${display('Reset weights')}</button>`);
+  function save() { persist(preferenceKey, {weights, sortByScore}); render(); }
+  $('sortByScore').onchange = event => { sortByScore = event.target.checked; save(); };
+  $('dialogContent').querySelectorAll('[data-weight]').forEach(input => {
+    input.oninput = () => { weights[input.dataset.weight] = Number(input.value); input.nextElementSibling.value = input.value; save(); };
+  });
+  $('resetWeights').onclick = () => { weights = {...initialWeights}; save(); preferences(); };
+}
+
+function showMap() {
+  const items = visibleRows();
+  showDialog(t('Map'), `<p class="fine">${display('mapNote')}</p><div id="mapCanvas" ${window.L ? '' : 'hidden'}></div>
+    <div class="map-links">${items.map(item => `<a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(item.address)}" target="_blank" rel="noopener noreferrer">${esc(nameOf(item))} · ${esc(addressOf(item))} ↗</a>`).join('')}</div>`);
+  if (!window.L) return;
+  map = window.L.map('mapCanvas').setView([50.879,4.7], 13);
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const pins = items.filter(item => Number.isFinite(item.lat) && Number.isFinite(item.lon));
+  for (const item of pins) window.L.marker([item.lat,item.lon]).addTo(map).bindPopup(esc(nameOf(item)));
+  if (pins.length) map.fitBounds(pins.map(item => [item.lat,item.lon]), {padding:[25,25],maxZoom:15});
+}
+function exportData() {
+  const data = {listings: personal, publicFavorites: [...publicFavorites], preferences: {weights, sortByScore}};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'rentlens-saved-data.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('tools').open = false;
+}
+
+function itemAction(event) {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const item = rows().find(row => row.id === button.dataset.id);
+  if (!item) return;
+  switch (button.dataset.action) {
+    case 'favorite':
+      if (item.public) {
+        if (item.favorite) publicFavorites.delete(item.id);
+        else publicFavorites.add(item.id);
+        persist(favoriteKey, [...publicFavorites]);
+      } else {
+        item.favorite = !item.favorite;
+        persist(listingKey, personal);
+      }
+      break;
+    case 'compare':
+      if (selected.has(item.id)) selected.delete(item.id);
+      else selected.add(item.id);
+      break;
+    case 'details': details(item); return;
+    case 'edit': if (!item.public) editor(item); return;
+    case 'delete':
+      if (item.public || !confirm(t('Delete this listing?'))) return;
+      personal = personal.filter(row => row.id !== item.id);
+      selected.delete(item.id);
+      persist(listingKey, personal);
+      $('dialog').close();
+      break;
+  }
+  render();
+  const next = [...$('results').querySelectorAll('button[data-action]')]
+    .find(el => el.dataset.id === item.id && el.dataset.action === button.dataset.action);
+  next?.focus({preventScroll:true});
+}
+
+$('results').onclick = itemAction;
+$('dialogContent').onclick = itemAction;
+$('closeDialog').onclick = () => $('dialog').close();
+$('dialog').addEventListener('close', () => { if (map) { map.remove(); map = undefined; } });
+$('language').onclick = () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  try { localStorage.setItem(languageKey, lang); } catch {}
+  localizedControls();
+  render();
+};
+$('add').onclick = () => editor();
+$('mapButton').onclick = showMap;
+$('preferences').onclick = preferences;
+$('export').onclick = exportData;
+$('openCompare').onclick = comparison;
+$('clearCompare').onclick = () => { selected.clear(); render(); };
+for (const id of ['query','budget','type','bedrooms','favorites']) $(id).addEventListener('input', render);
+localizedControls();
+render();
