@@ -9,10 +9,10 @@ pages = {
     'KU Leuven':'https://www.kuleuven.be/residenties/apartments/overview',
     'Kotwijs':'https://kotwijs.be/tenant/listing/13884',
     'Zimmo':'https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/',
-    'Living Stone':'https://living-stone.be/appartement/te-huur',
-    'Studentcomfort':'https://www.studentcomfort.be/en/aanbod/',
+    'Living Stone':'https://living-stone.be/en/apartment/for-rent/leuven-3012/sint-agathaplein-1-0001-rshaj',
+    'Studentcomfort':'https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/',
     'Wilgimmo':'https://www.wilgimmo.be/en/residence/de-flint',
-    'Immoweb docs':'https://developer.immoweb.be/'
+    'Immoweb':'https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680'
 }
 
 class Text(HTMLParser):
@@ -36,6 +36,7 @@ def read(url):
         return res.read(3000000).decode('utf8','replace')
 
 def check(name):
+    if name=='Zimmo': return name+' | paused after robots HTTP 403'
     url=pages[name]
     stage='robots'
     try:
@@ -60,6 +61,11 @@ def check(name):
                 old=next(r for r in json.loads(Path('residences.json').read_text()) if r['id']=='parijs')
                 diff={k:v for k,v in dict(rent=cost,deposit=cost,includedAdvance=int(advance[1])).items() if old.get(k)!=v}
                 result+=f' | rent={cost} advance={advance[1]} deposit={cost} changes={diff}'
+            for marker in ('Ladeuzeplein 30','Minderbroedersstraat 8A','Hogeschoolplein 3'):
+                part=s.partition(marker)[2][:950]
+                result+=' | '+marker+' '+str(re.findall(r'[^€]{0,40}€[ 0-9.,]+',part))
+        if name=='Wilgimmo':
+            result+=' | '+str(re.findall(r'[^€]{0,38}€[ 0-9.,]+.{0,25}',s)[:6])
         if name=='Zimmo':
             result+=' | listing links='+str(sum(bool(re.search('/appartement/[A-Z0-9]{5}/?$',x)) for x in parser.links))
         return result
