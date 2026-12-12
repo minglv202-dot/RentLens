@@ -9,7 +9,7 @@ pages = {
     'KU Leuven':'https://www.kuleuven.be/residenties/apartments/overview',
     'Kotwijs':'https://kotwijs.be/tenant/listing/13884',
     'Zimmo':'https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/',
-    'Living Stone':'https://living-stone.be/en/apartment/for-rent/leuven-3012/sint-agathaplein-1-0001-rshaj',
+    'Living Stone via Immoweb':'https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22023790',
     'Studentcomfort':'https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/',
     'Wilgimmo':'https://www.wilgimmo.be/en/residence/de-flint',
     'Immoweb':'https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680'
@@ -35,8 +35,45 @@ def read(url):
             raise ValueError('host changed')
         return res.read(3000000).decode('utf8','replace')
 
+def compare(name,s):
+    changes=[]
+    rows={r['id']:r for file in ('residences.json','inventory.json') for r in json.loads(Path(file).read_text())}
+    def record(key,rent,**extras):
+        amount=int(re.sub('[.,]','',rent))
+        if not 100<=amount<=5000: raise ValueError('unexpected amount')
+        values={'rent':amount,**extras}
+        if name=='KU Leuven': values['deposit']=amount
+        diff={k:v for k,v in values.items() if rows[key].get(k)!=v}
+        changes.append(f'{key} {values} '+(f'REVIEW {diff}' if diff else 'MATCH'))
+    if name=='KU Leuven':
+        markers=['Parijsstraat 72A','Ladeuzeplein 30','Minderbroedersstraat 8A','Hogeschoolplein 3','Andreas Vesaliusstraat 22']
+        for index,(start,end) in enumerate(zip(markers,markers[1:])):
+            part=s.partition(start)[2].partition(end)[0]
+            if not re.search('deposit.{0,12}one month',part,re.I): continue
+            advance=re.search(r'advance payment of €\s*(\d+)',part)
+            if index<2 and not advance: continue
+            extras={'includedAdvance':int(advance[1])} if index<2 else {}
+            fields=[{'parijs':'Rent:'},{'ladeuze1':'Apartment 1:', 'ladeuze2':'Apartment 2:', 'ladeuze':'Apartment 3:'},
+                    {'minder3':'Apartment 8B:', 'minder0201':'Apartment 8A-0201:', 'minder2':'Apartment 8A-0301:', 'minder1':'Apartment 8A-0401:'},
+                    {'hogeschool':'The rent is'}][index]
+            for key,anchor in fields.items():
+                m=re.search(re.escape(anchor)+r'(?:(?!Apartment )[^€]){0,120}€\s*(\d[\d.,]*)\s*per month',part)
+                if m: record(key,m[1],**extras)
+    else:
+        key,pattern={
+          'Wilgimmo':('flint',r'Rent standaard-room:\s*€\s*([0-9]+)\b'),
+          'Studentcomfort':('regina',r'€\s*(\d+)\s*/\s*m'),
+          'Immoweb':('imm-22053680',r'Rent:\s*€\s*([0-9,]+)\s*\+'),
+          'Living Stone via Immoweb':('imm-22023790',r'€\s*([0-9.]+)\s*\(\+\s*€')
+        }[name]
+        identity={'flint':'flint','regina':'regina mundi'}.get(key,key.split('-')[-1])
+        match=re.search(pattern,s,re.I)
+        if match and identity in s.lower(): record(key,match[1])
+    return changes
+
 def check(name):
     if name=='Zimmo': return name+' | paused after robots HTTP 403'
+    if name=='Kotwijs': return name+' | paused after empty HTML shell'
     url=pages[name]
     stage='robots'
     try:
@@ -52,26 +89,11 @@ def check(name):
         s=' '.join(' '.join(parser.words).split())
         prices=len(re.findall(r'€\s*[0-9]',s))
         result=f'{name} | text={len(s)} prices={prices} links={len(parser.links)}'
-        if name=='KU Leuven':
-            block=s.partition('Parijsstraat 72A')[2].partition('Ladeuzeplein 30')[0]
-            rent=re.search(r'Rent: €\s*([0-9,]+)',block)
-            advance=re.search(r'advance payment of €\s*(\d+)',block)
-            if rent and advance and 'Deposit: one month' in block:
-                cost=int(rent[1].replace(',',''))
-                old=next(r for r in json.loads(Path('residences.json').read_text()) if r['id']=='parijs')
-                diff={k:v for k,v in dict(rent=cost,deposit=cost,includedAdvance=int(advance[1])).items() if old.get(k)!=v}
-                result+=f' | rent={cost} advance={advance[1]} deposit={cost} changes={diff}'
-            for marker in ('Ladeuzeplein 30','Minderbroedersstraat 8A','Hogeschoolplein 3'):
-                part=s.partition(marker)[2][:950]
-                result+=' | '+marker+' '+str(re.findall(r'[^€]{0,40}€[ 0-9.,]+',part))
-        if name=='Wilgimmo':
-            result+=' | '+str(re.findall(r'[^€]{0,38}€[ 0-9.,]+.{0,25}',s)[:6])
-        if name=='Zimmo':
-            result+=' | listing links='+str(sum(bool(re.search('/appartement/[A-Z0-9]{5}/?$',x)) for x in parser.links))
-        return result
+        items=compare(name,s)
+        return result+' | '+(' ; '.join(items) or 'UNVERIFIED')
     except urllib.error.HTTPError as e: return f'{name} | {stage} HTTP {e.code}'
     except Exception as e: return f'{name} | {stage} {type(e).__name__}'
 
 if __name__=='__main__':
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(1) as pool:
         for line in pool.map(check,pages): print('CHECK',line)
