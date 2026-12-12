@@ -1,3 +1,4 @@
+import {complete,keys} from './costs.js';
 import {reports, stale, reportURL} from './availability.js?v=040';
 let counts = new Map();
 let inventoryFailed = false;
@@ -7,16 +8,16 @@ function availability(item) {
   if (!item.public) return '';
   const count = counts.get(item.id) || 0;
   const date = item.checked || checked;
-  const label = count >= 3 ? local('可能已租出','Possibly rented') :
+  const label = item.flag==='option' ? local('预订中','Under option') : item.flag==='redirect' ? local('原链接失效，待核实','Link redirected, verify') : count >= 3 ? local('可能已租出','Possibly rented') :
     count || stale(date) ? local('待核实','Verify availability') : '';
   return '<p class="fine">' + esc(date) + ' · ' + local('查阅来源','Source checked') +
     (label ? ' · <strong>' + label + '</strong>' : '') +
     (count ? ' (' + count + local(' 人反馈',' reports') + ')' : '') + '</p>';
 }
-import {translate} from './i18n.js?v=030';
-import {sources, leads, checked} from './resources.js?v=030';
-import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=030';
-import {asPublicLead, filterCatalog, hasPartialCost, propertyTypes, restoreSaved, typeOf} from './catalog.js?v=030';
+import {translate} from './i18n.js?v=050';
+import {sources, leads, checked} from './resources.js?v=050';
+import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=050';
+import {asPublicLead, filterCatalog, propertyTypes, restoreSaved, typeOf} from './catalog.js?v=050';
 
 const $ = id => document.getElementById(id);
 const listingKey = 'rentlens-v01';
@@ -69,9 +70,42 @@ const budget = () => Number($('budget').value) > 0 ? Number($('budget').value) :
 const matchScore = item => score(item, weights, Number.isFinite(budget()) ? budget() : 1400);
 const formatArea = item => item.area == null ? unknown() : item.area + ' m²';
 const formatRent = item => euro(item.rent) + (item.starting ? ' ' + t('and up') : '');
-const formatFee = value => value == null ? unknown() : euro(value);
-const formatCost = item => euro(monthlyCost(item)) + (item.starting ? ' ' + t('and up') : '')
-  + (hasPartialCost(item) ? ' · ' + t('Costs to verify') : '');
+const pending = () => local('待与房东确认','Confirm with landlord');
+const money = v => v == null ? pending() : euro(v);
+const formatCost = p => complete(p) ? euro(monthlyCost(p)) + (p.advance ? local('（含预付）',' incl. advance') : '') : pending();
+const base = p => p.bundle ? local('打包价，未拆分','Bundled, no breakdown') : formatRent(p);
+const perks = {
+  bath:['独立卫浴','Private bathroom','M3 13h18l-2 6H5z M6 13V5a3 3 0 0 1 6 0 M10 6h4 M7 19v2 M17 19v2'],
+  hot:['热水','Hot water','M12 3Q5 12 5 15a7 7 0 0 0 14 0Q19 12 12 3 M9 15q0 3 3 3'],
+  terrace:['露台','Terrace','M2 10h20L12 3z M12 10v11 M5 15h14 M7 15v6 M17 15v6'],
+  balcony:['阳台','Balcony','M5 13V3h14v10 M2 13h20 M3 20h18 M5 13v7 M12 13v7 M19 13v7'],
+  furnished:['带家具','Furnished','M3 11v9 M21 11v9 M3 17h18 M5 11V6h14v5 M3 14h18'],
+  kitchen:['共用厨房','Shared kitchen','M5 3v6h6V3 M8 3v18 M18 3q-5 5-4 10h4V3v18'],
+  shared:['共用卫浴','Shared bathroom','M4 20V6q5-7 10 0 M10 9l4-3 4 3z M11 13v2 M17 13v2 M14 17v2'],
+  garage:['车库','Garage','M2 10l10-7 10 7 M4 10v11h16V10z M8 14h8 M8 17h8'],
+  lift:['电梯','Lift','M4 2h16v20H4z M8 9l4-4 4 4 M8 15l4 4 4-4'],
+  wifi:['含网络','Internet included','M2 8q10-9 20 0 M5 12q7-6 14 0 M9 16q3-3 6 0 M12 20v.2']
+};
+function highlights(p) {
+  const list = [...(p.features||[])];
+  if (['r','f'].includes(p.bills?.[2])) list.push('wifi');
+  return list.filter(k=>Object.hasOwn(perks,k)).map(k=>perks[k]);
+}
+function icons(p) {
+  const list=highlights(p);
+  return list.length ? '<div class="perks">'+list.map(([zh,en,path])=>`<span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${local(zh,en)}</span>`).join('')+'</div>' : '';
+}
+function bill(p,k,i) {
+  if(p.utilities!=null) return local('见合计','See combined amount');
+  if(p[k]!=null) return euro(p[k]);
+  return ({r:local('已含在租金中','Included in rent'),f:local('已含在附费中','Included in charges'),s:local('另付，金额待确认','Separate, amount pending')})[p.bills?.[i]] || pending();
+}
+function costBox(p) {
+  const line=(key,val)=>`<div><span>${display(key)}</span><b>${esc(val)}</b></div>`;
+  return '<div class="costbox">'+line('Monthly cost',formatCost(p))+
+    (complete(p)?'':line('Known subtotal',euro(monthlyCost(p))+(p.starting?' +':'')))+
+    line('Deposit',money(p.deposit))+'</div>';
+}
 const safeLink = url => /^https?:\/\//i.test(url ?? '');
 const options = (values, current) => values.map(value =>
   `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${display(value || 'Any')}</option>`
@@ -96,12 +130,12 @@ function localizedControls() {
 }
 
 function visibleRows() {
-  const items = filterCatalog(rows(), {
+  const items = filterCatalog(rows().filter(p=>!$('provider').value || p.provider?.includes($('provider').value)), {
     query: $('query').value, budget: budget(), type: $('type').value,
     bedrooms: parseInt($('bedrooms').value, 10) || 0, favorites: $('favorites').checked
   }, item => [nameOf(item), addressOf(item), t(typeOf(item))].join(' '));
   if (sortByScore) items.sort((a, b) => (matchScore(b) ?? -1) - (matchScore(a) ?? -1));
-  return items.sort((a,b) => Number(counts.get(a.id)>=3) - Number(counts.get(b.id)>=3));
+  return items.sort((a,b) => Number(!!a.flag || counts.get(a.id)>=3) - Number(!!b.flag || counts.get(b.id)>=3));
 }
 
 function card(item) {
@@ -114,8 +148,9 @@ function card(item) {
         title="${esc(favoriteLabel)}" aria-label="${esc(favoriteLabel + ' · ' + nameOf(item))}">${item.favorite ? '★' : '☆'}</button>
     </div>
     <span class="tag">${esc(sourceOf(item))}</span>${availability(item)}
-    <p class="price">${esc(formatRent(item))} <small class="fine">${display('/ month')}</small></p>
-    <p class="fine">${display('Known monthly cost')} · ${esc(formatCost(item))}</p>
+    <p class="price"><small class="fine">${item.bundle ? local('打包月租','Bundled') : item.provider==='Zimmo' && !item.bills ? local('挂牌租金','Listed rent') : local('月租','Rent')}</small> ${esc(formatRent(item))} <small class="fine">${display('/ month')}</small></p>
+    ${costBox(item)}
+    ${icons(item)}
     <p class="fine">${display(typeOf(item))} · ${esc(formatArea(item))}${item.bedrooms ? ' · ' + item.bedrooms + ' ' + display('bed') : ''}</p>
     ${sortByScore ? `<p class="fine">${display('Match')} · ${matchScore(item) ?? '—'}</p>` : ''}
     <div class="actions">
@@ -146,8 +181,14 @@ function showDialog(title, body) {
 }
 function facts(item) {
   return [
-    ['Rent', formatRent(item)], ['Monthly fees', formatFee(item.fees)], ['Utilities', formatFee(item.utilities)],
-    ['Known monthly cost', formatCost(item)], ['Property type', t(typeOf(item))], ['Bedrooms', item.bedrooms ?? unknown()],
+    ['Rent', base(item)],['Bundled rent',item.bundle?formatRent(item):'—'], ['Monthly charges', money(item.fees)+(item.advance?local('（预付）',' (advance)'):'')],
+    ...keys.map((k,i)=>[k,bill(item,k,i)]),
+    ['Combined utilities',item.utilities==null?'—':euro(item.utilities)],
+    ['Mandatory parking',item.parking==null?'—':euro(item.parking)],
+    ['Known subtotal',euro(monthlyCost(item))+(item.starting?' +':'')],
+    ['Monthly cost',formatCost(item)],['Deposit',money(item.deposit)],
+    ['Highlights',highlights(item).map(([z,e])=>local(z,e)).join(' · ')||'—'],
+    ['Terms',item.info?local(...item.info):'—'], ['Property type', t(typeOf(item))], ['Bedrooms', item.bedrooms ?? unknown()],
     ['Area', formatArea(item)], ['EPC', t(item.epc || 'Unknown')],
     ['Commute', item.commute == null ? unknown() : item.commute + ' ' + t('min')], ['Source', sourceOf(item)]
   ];
@@ -155,8 +196,8 @@ function facts(item) {
 function details(item) {
   const localFields = item.public ? [] : [['Progress', t(item.status || 'Saved')], ['Viewing date / time', item.viewing?.replace('T', ' ') || '—'], ['Notes', item.notes || '—']];
   const definitions = [...facts(item), ...localFields].map(([key, value]) => `<dt>${display(key)}</dt><dd>${esc(value)}</dd>`).join('');
-  showDialog(nameOf(item), `<p class="fine">${esc(addressOf(item))}</p><dl class="detail-grid">${definitions}</dl>
-    ${item.public ? `<p class="fine">${item.provider === 'Zimmo' ? local('挂牌价格，费用与空房情况请向出租方确认。','Advertised rent. Confirm costs and availability with the provider.') : display(item.note)}</p>
+  showDialog(nameOf(item), `<p class="fine">${esc(addressOf(item))}</p>${icons(item)}<dl class="detail-grid">${definitions}</dl>
+    ${item.public ? `<p class="fine">${!item.note ? local('挂牌价格，费用与空房情况请向出租方确认。','Advertised rent. Confirm costs and availability with the provider.') : display(item.note)}</p>
     ${availability(item)}
     <a target="_blank" rel="noopener noreferrer" href="${esc(reportURL(item.id))}">${local('反馈已不可租 ↗','Report unavailable ↗')}</a>
     <p class="fine">${local('需登录 GitHub，反馈和用户名公开。请保留标题，勿填个人信息。近 14 天内 3 个不同账号反馈后标记为可能已租出。','Requires GitHub. Username and report are public. Keep the title and omit personal details. Three distinct accounts in 14 days flag a possible rental.')}</p>` : ''}
@@ -181,7 +222,9 @@ const fields = [
   ['name', 'Listing name', 'text', true], ['address', 'Address / area', 'text', true],
   ['type', 'Property type', 'select', false, propertyTypes],
   ['rent', 'Rent (€)', 'number', true], ['fees', 'Monthly fees (€; optional)', 'number'],
-  ['utilities', 'Utilities (€; optional)', 'number'], ['area', 'Area (m²; optional)', 'number'],
+  ...keys.map(k=>[k,k,'number']),
+  ['deposit','Deposit','number'], ['parking','Mandatory parking','number'],
+  ['utilities','Combined utilities','number'], ['area', 'Area (m²; optional)', 'number'],
   ['bedrooms', 'Bedrooms', 'number', true], ['epc', 'EPC', 'select', false, epcs],
   ['commute', 'Commute minutes (optional)', 'number'],
   ['status', 'Progress', 'select', false, statuses], ['viewing', 'Viewing date / time', 'datetime-local'],
@@ -201,12 +244,16 @@ function editor(item = null) {
   }
   showDialog(t(item ? 'Edit listing' : 'Add listing'), `<form id="listingForm">
     <div class="form-grid">${fields.map(field).join('')}</div>
-    <p id="formError" class="error" role="alert"></p>
+    <p class="fine">${local('费用单位为欧元。水电网暖可分项填写或只填合计。已包含填 0，未知留空。押金不计入月支出。','Amounts in EUR. Enter itemized utilities or their combined amount. Use 0 for included, blank for unknown. Deposit is separate.')}</p>
+    <p id="formError"  class="error" role="alert"></p>
     <button class="primary" type="submit">${display('Save listing')}</button></form>`);
   $('listingForm').onsubmit = event => {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget));
     for (const [key,,type] of fields) if (type === 'number') form[key] = form[key] === '' ? null : Number(form[key]);
+    if(form.utilities!=null && keys.some(k=>form[k]!=null)) {
+      $('formError').textContent=local('请在分项与合计中选择一种填法。','Use either individual utilities or a combined amount.'); return;
+    }
     form.name = form.name.trim();
     form.address = form.address.trim();
     const updated = {...item, ...form, id: item?.id ?? crypto.randomUUID(), favorite: item?.favorite ?? false};
@@ -311,12 +358,12 @@ $('preferences').onclick = preferences;
 $('export').onclick = exportData;
 $('openCompare').onclick = comparison;
 $('clearCompare').onclick = () => { selected.clear(); render(); };
-for (const id of ['query','budget','type','bedrooms','favorites']) $(id).addEventListener('input', render);
+for (const id of ['query','budget','type','bedrooms','favorites','provider']) $(id).addEventListener('input', render);
 localizedControls();
 render();
 
 fetch('./inventory.json', {cache:'no-cache'}).then(r => r.json()).then(data => {
-  leads.unshift(...data.map(row => ({...row, type:'Apartment', provider:'Zimmo', starting:false, fees:null})));
+  leads.unshift(...data.map(row => ({type:'Apartment', provider:'Zimmo', starting:false, fees:null,...row})));
 }).catch(() => { inventoryFailed = true; }).finally(render);
 
 async function refreshReports() {

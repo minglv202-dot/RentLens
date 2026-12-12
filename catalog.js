@@ -1,4 +1,4 @@
-import {demo, monthlyCost} from './model.js?v=030';
+import {demo, monthlyCost} from './model.js?v=050';
 
 export const propertyTypes = ['Student room', 'Studio', 'Apartment', 'Shared housing', 'House', 'Unknown'];
 
@@ -14,7 +14,7 @@ export function restoreSaved(value) {
 
 export function asPublicLead(lead, favoriteIds) {
   const id = 'public:' + lead.id;
-  return {...lead, id, public: true, favorite: favoriteIds.has(id), status: '', epc: 'Unknown'};
+  return {...lead, id, public: true, favorite: favoriteIds.has(id), status: '', epc: lead.epc || 'Unknown'};
 }
 
 export function typeOf(listing) {

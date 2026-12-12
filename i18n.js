@@ -1,4 +1,5 @@
 const copy = {
+  water:['Water','水费'],electricity:['Electricity','电费'],internet:['Internet','网费'],heating:['Heating','供暖费'],
   intro: ['Browse Leuven listings, save favorites and compare costs in one place.', '在同一个页面浏览鲁汶房源、收藏和比较费用。'],
   budgetNote: ['Budget uses known monthly costs. Confirm starting prices, extra fees and availability with the provider.', '预算按已知月费用筛选。起租价、额外费用和空房情况请向房源提供方确认。'],
   listingCount: ['{n} listings', '{n} 套房源'],
@@ -6,6 +7,7 @@ const copy = {
   mapNote: ['Pins use saved coordinates. Open an address below to search the map.', '地图标记使用已保存的坐标。点击下方地址可搜索位置。']
 };
 const controls = {
+  'Bundled rent':'打包月租','All sources':'全部来源','Monthly cost':'每月总支出','Known subtotal':'已知小计','Deposit':'押金（一次性）','Monthly charges':'每月附费','Combined utilities':'水电网暖合计（未拆分）','Mandatory parking':'必付车位费','Highlights':'房源亮点','Terms':'费用与租期说明',
   'Leuven rentals':'鲁汶租房','Property type':'房型','Favorites only':'只看收藏',
   'More options':'更多选项','Scoring settings':'评分设置','Export saved data':'导出本地数据',
   'More rental sources':'更多租房来源','Clear selection':'清空选择','Compare listings':'比较房源',

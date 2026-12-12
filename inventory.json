@@ -1,5 +1,258 @@
 [
   {
+    "id": "kot-13884",
+    "name": "Mechelsestraat 187 · 0001",
+    "address": "3000 Leuven",
+    "provider": "Kotwijs",
+    "type": "Student room",
+    "rent": 800,
+    "area": 15,
+    "bedrooms": 1,
+    "fees": 0,
+    "bills": "rrrr",
+    "deposit": 1600,
+    "features": [
+      "bath",
+      "furnished",
+      "kitchen"
+    ],
+    "url": "https://kotwijs.be/tenant/listing/13884",
+    "checked": "2026-12-13",
+    "bundle": true
+  },
+  {
+    "id": "imm-22023790",
+    "name": "Sint Barbarastraat 3 · 0106",
+    "address": "3000 Leuven",
+    "provider": "Living Stone · Immoweb",
+    "type": "Apartment",
+    "rent": 1195,
+    "area": 73,
+    "bedrooms": 2,
+    "fees": 165,
+    "bills": null,
+    "deposit": null,
+    "features": [
+      "terrace",
+      "garage"
+    ],
+    "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22023790",
+    "checked": "2026-12-13",
+    "epc": "A"
+  },
+  {
+    "id": "imm-22053680",
+    "name": "Naamsevest 82 · 0001",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1195,
+    "area": 126,
+    "bedrooms": 2,
+    "fees": 195,
+    "bills": "fssf",
+    "deposit": null,
+    "features": [
+      "bath"
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680",
+    "checked": "2026-12-13",
+    "info": [
+      "单人附费 €195，双人 €245，家庭 €295。2027 年 2–8 月短租。",
+      "Charges €195 solo, €245 for two, €295 family. Feb–Aug 2027 only."
+    ]
+  },
+  {
+    "id": "kot-13889",
+    "name": "Tiensestraat 190 · 0002",
+    "address": "3000 Leuven",
+    "provider": "Kotwijs",
+    "type": "Student room",
+    "rent": 750,
+    "area": 19,
+    "bedrooms": 1,
+    "fees": 100,
+    "bills": "ffff",
+    "deposit": 1500,
+    "features": [],
+    "url": "https://kotwijs.be/tenant/listing/13889",
+    "checked": "2026-12-13",
+    "epc": "B",
+    "listed": 870,
+    "info": [
+      "另列第二居所税 €190，月合计按原站展示。",
+      "Second residence tax €190. Monthly total as listed."
+    ]
+  },
+  {
+    "id": "imm-22003542",
+    "name": "Parijsstraat",
+    "address": "3000 Leuven",
+    "provider": "Living Stone · Immoweb",
+    "type": "Studio",
+    "rent": 900,
+    "area": 47,
+    "bedrooms": 1,
+    "fees": 120,
+    "bills": null,
+    "deposit": null,
+    "features": [
+      "terrace",
+      "garage"
+    ],
+    "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22003542",
+    "checked": "2026-12-13",
+    "epc": "A"
+  },
+  {
+    "id": "imm-21961878",
+    "name": "Brusselsesteenweg 64 · 2.4",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1200,
+    "area": 98,
+    "bedrooms": 2,
+    "fees": 95,
+    "bills": null,
+    "deposit": null,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21961878",
+    "checked": "2026-12-13",
+    "parking": 100,
+    "epc": "A",
+    "advance": true
+  },
+  {
+    "id": "kot-11378",
+    "name": "Andreas Vesaliusstraat 89 · 0101",
+    "address": "3000 Leuven",
+    "provider": "Kotwijs",
+    "type": "Student room",
+    "rent": 514,
+    "area": 10,
+    "bedrooms": 1,
+    "fees": 70,
+    "bills": "ffff",
+    "deposit": 1028,
+    "features": [
+      "shared"
+    ],
+    "url": "https://kotwijs.be/tenant/listing/11378",
+    "checked": "2026-12-13",
+    "listed": 599,
+    "advance": true,
+    "info": [
+      "另列第二居所税 €135，月合计按原站展示。",
+      "Second residence tax €135. Monthly total as listed."
+    ]
+  },
+  {
+    "id": "imm-21971947",
+    "name": "Leuven centrum · 21971947",
+    "address": "3000 Leuven",
+    "provider": "Living Stone · Immoweb",
+    "type": "Apartment",
+    "rent": 1350,
+    "area": 172,
+    "bedrooms": 3,
+    "fees": 190,
+    "bills": "fs?f",
+    "deposit": null,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21971947",
+    "checked": "2026-12-13",
+    "advance": true
+  },
+  {
+    "id": "imm-22052746",
+    "name": "Diestsesteenweg 50A · 0101",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1500,
+    "area": 120,
+    "bedrooms": 3,
+    "fees": 50,
+    "bills": null,
+    "deposit": null,
+    "features": [
+      "terrace",
+      "bath",
+      "lift"
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22052746",
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "kot-11572",
+    "name": "Herbert Hooverplein 13 · 0403",
+    "address": "3000 Leuven",
+    "provider": "Kotwijs",
+    "type": "Student room",
+    "rent": 700,
+    "area": 20,
+    "bedrooms": 1,
+    "fees": 38,
+    "bills": "ssrs",
+    "deposit": 1400,
+    "features": [
+      "bath"
+    ],
+    "url": "https://kotwijs.be/tenant/listing/11572",
+    "checked": "2026-12-13",
+    "info": [
+      "2027 年 2–6 月。第二居所税 €190 分摊为每月 €38。",
+      "Feb–Jun 2027. €190 second residence tax spread over 5 months."
+    ]
+  },
+  {
+    "id": "imm-22038513",
+    "name": "Priester Daensstraat · 22038513",
+    "address": "3010 Leuven",
+    "provider": "Living Stone · Immoweb",
+    "type": "Apartment",
+    "rent": 850,
+    "area": 43,
+    "bedrooms": 1,
+    "fees": 50,
+    "bills": null,
+    "deposit": null,
+    "features": [
+      "terrace"
+    ],
+    "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
+    "checked": "2026-12-13",
+    "epc": "C"
+  },
+  {
+    "id": "imm-21960476",
+    "name": "Bondgenotenlaan 111 · 0202",
+    "address": "3000 Leuven",
+    "provider": "Living Stone · Immoweb",
+    "type": "Studio",
+    "rent": 850,
+    "area": 40,
+    "bedrooms": 1,
+    "fees": 150,
+    "bills": "ff??",
+    "deposit": null,
+    "features": [],
+    "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21960476",
+    "checked": "2026-12-13",
+    "advance": true,
+    "info": [
+      "预付款含水、电、燃气和公共费用，供暖计费待确认。",
+      "Advance includes water, electricity, gas and common charges. Confirm heating."
+    ]
+  },
+  {
     "id": "zim-KARD3",
     "name": "Monseigneur van Waeyenberghlaan 4 bus 0202",
     "address": "3000 Leuven",
@@ -7,7 +260,9 @@
     "bedrooms": 2,
     "area": 85,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KARD3",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "features": []
   },
   {
     "id": "zim-KG0JT",
@@ -17,7 +272,11 @@
     "bedrooms": 1,
     "area": 64,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KG0JT",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 0,
+    "features": [
+      "bath"
+    ]
   },
   {
     "id": "zim-LTNCS",
@@ -27,7 +286,12 @@
     "bedrooms": 1,
     "area": 16,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTNCS",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 100,
+    "type": "Studio",
+    "features": [
+      "bath"
+    ]
   },
   {
     "id": "zim-LTD7I",
@@ -37,7 +301,12 @@
     "bedrooms": 2,
     "area": 100,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTD7I",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 60,
+    "features": [
+      "terrace",
+      "bath"
+    ]
   },
   {
     "id": "zim-LTN20",
@@ -47,7 +316,12 @@
     "bedrooms": 2,
     "area": 89,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTN20",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 180,
+    "features": [
+      "balcony"
+    ],
+    "bills": "f??f"
   },
   {
     "id": "zim-LT2B6",
@@ -57,7 +331,14 @@
     "bedrooms": 2,
     "area": 112,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LT2B6",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 150,
+    "features": [
+      "terrace",
+      "bath",
+      "hot"
+    ],
+    "bills": "f??f"
   },
   {
     "id": "zim-LTLM3",
@@ -67,7 +348,12 @@
     "bedrooms": 2,
     "area": 103,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTLM3",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "features": [
+      "bath"
+    ],
+    "bills": "ss??"
   },
   {
     "id": "zim-LTKV6",
@@ -77,7 +363,12 @@
     "bedrooms": 2,
     "area": 125,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTKV6",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 130,
+    "features": [
+      "terrace",
+      "bath"
+    ]
   },
   {
     "id": "zim-LTKE4",
@@ -87,7 +378,12 @@
     "bedrooms": 3,
     "area": 145,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTKE4",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 120,
+    "features": [
+      "terrace"
+    ],
+    "bills": "f???"
   },
   {
     "id": "zim-LRX6E",
@@ -97,7 +393,13 @@
     "bedrooms": 2,
     "area": 45,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LRX6E",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 150,
+    "features": [
+      "bath"
+    ],
+    "bills": "f??f",
+    "deposit": 1980
   },
   {
     "id": "zim-KLBWX",
@@ -107,7 +409,12 @@
     "bedrooms": 2,
     "area": 82,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KLBWX",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 150,
+    "features": [
+      "terrace"
+    ],
+    "bills": "fssf"
   },
   {
     "id": "zim-LTIC9",
@@ -117,7 +424,12 @@
     "bedrooms": 1,
     "area": 41,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTIC9",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 90,
+    "type": "Studio",
+    "features": [
+      "terrace"
+    ]
   },
   {
     "id": "zim-LTHWQ",
@@ -127,7 +439,14 @@
     "bedrooms": 1,
     "area": 31,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHWQ",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 100,
+    "type": "Studio",
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "fssf"
   },
   {
     "id": "zim-LSXM6",
@@ -137,7 +456,11 @@
     "bedrooms": 2,
     "area": 88,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LSXM6",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 0,
+    "flag": "option",
+    "features": [],
+    "bundle": true
   },
   {
     "id": "zim-LTHBE",
@@ -147,7 +470,11 @@
     "bedrooms": 1,
     "area": 67,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHBE",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "features": [
+      "terrace"
+    ]
   },
   {
     "id": "zim-LTHB6",
@@ -157,7 +484,11 @@
     "bedrooms": 1,
     "area": 37,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHB6",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "features": [
+      "bath"
+    ]
   },
   {
     "id": "zim-LTHAI",
@@ -167,7 +498,16 @@
     "bedrooms": 1,
     "area": 20,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTHAI",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 75,
+    "type": "Studio",
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "ffrf",
+    "bundle": true,
+    "advance": true
   },
   {
     "id": "zim-LTH8S",
@@ -177,7 +517,10 @@
     "bedrooms": 1,
     "area": 41,
     "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LTH8S",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 110,
+    "features": [],
+    "bills": "fs?f"
   },
   {
     "id": "zim-LTJDN",
@@ -187,7 +530,11 @@
     "bedrooms": 3,
     "area": 113,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTJDN",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 300,
+    "features": [
+      "terrace"
+    ]
   },
   {
     "id": "zim-LTE5O",
@@ -197,7 +544,9 @@
     "bedrooms": 3,
     "area": 150,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTE5O",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 120,
+    "features": []
   },
   {
     "id": "zim-LIJLC",
@@ -207,7 +556,12 @@
     "bedrooms": 2,
     "area": 65,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LIJLC",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 133,
+    "features": [
+      "terrace",
+      "furnished"
+    ]
   },
   {
     "id": "zim-KDBF5",
@@ -217,7 +571,11 @@
     "bedrooms": 1,
     "area": 29,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KDBF5",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 65,
+    "type": "Studio",
+    "features": [],
+    "bills": "?ss?"
   },
   {
     "id": "zim-LTAZP",
@@ -227,7 +585,11 @@
     "bedrooms": 1,
     "area": 30,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LTAZP",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 30,
+    "type": "Studio",
+    "features": [],
+    "bills": "f?f?"
   },
   {
     "id": "zim-KJ6VU",
@@ -237,7 +599,10 @@
     "bedrooms": 1,
     "area": 42,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KJ6VU",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "flag": "redirect",
+    "features": []
   },
   {
     "id": "zim-LT8ZL",
@@ -247,7 +612,10 @@
     "bedrooms": 2,
     "area": 94,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT8ZL",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "flag": "redirect",
+    "features": []
   },
   {
     "id": "zim-LT5MO",
@@ -257,7 +625,10 @@
     "bedrooms": 2,
     "area": 72,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT5MO",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "flag": "redirect",
+    "features": []
   },
   {
     "id": "zim-LT2R8",
@@ -267,7 +638,12 @@
     "bedrooms": 1,
     "area": 55,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT2R8",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": null,
+    "features": [
+      "terrace",
+      "balcony"
+    ]
   },
   {
     "id": "zim-LT1KR",
@@ -277,7 +653,10 @@
     "bedrooms": 2,
     "area": 52,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT1KR",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 100,
+    "features": [],
+    "bills": "???f"
   },
   {
     "id": "zim-LSYM2",
@@ -287,7 +666,13 @@
     "bedrooms": 1,
     "area": 84,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSYM2",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 95,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "ssss"
   },
   {
     "id": "zim-LFON1",
@@ -297,7 +682,13 @@
     "bedrooms": 2,
     "area": 135,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LFON1",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 160,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "f??f"
   },
   {
     "id": "zim-LSWUV",
@@ -307,7 +698,10 @@
     "bedrooms": 2,
     "area": 89,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWUV",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 150,
+    "flag": "option",
+    "features": []
   },
   {
     "id": "zim-LSWH0",
@@ -317,7 +711,13 @@
     "bedrooms": 3,
     "area": 104,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWH0",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 100,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "fssf"
   },
   {
     "id": "zim-LS2BF",
@@ -327,7 +727,11 @@
     "bedrooms": 1,
     "area": 34,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LS2BF",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 125,
+    "type": "Studio",
+    "flag": "option",
+    "features": []
   },
   {
     "id": "zim-LLIQ3",
@@ -337,7 +741,13 @@
     "bedrooms": 3,
     "area": 110,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LLIQ3",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 200,
+    "features": [
+      "terrace",
+      "bath"
+    ],
+    "bills": "fssf"
   },
   {
     "id": "zim-LQNVL",
@@ -347,6 +757,10 @@
     "bedrooms": 2,
     "area": 55,
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LQNVL",
-    "checked": "2026-12-13"
+    "checked": "2026-12-13",
+    "fees": 50,
+    "features": [
+      "bath"
+    ]
   }
 ]

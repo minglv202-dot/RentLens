@@ -16,7 +16,7 @@ test('inventory integrity',()=>{
   assert.ok(rows.length && new Set(rows.map(r=>r.id)).size===rows.length);
   for(const r of rows){
     assert.ok(r.rent>0 && r.area>0 && r.bedrooms>0 && Date.parse(r.checked));
-    assert.equal(new URL(r.url).origin,'https://www.zimmo.be');
-    assert.equal(r.id,'zim-'+r.url.split('/').pop());
+    const prefix={'www.zimmo.be':'zim-', 'www.immoweb.be':'imm-', 'kotwijs.be':'kot-'}[new URL(r.url).hostname]; assert.ok(prefix);
+    assert.equal(r.id,prefix+r.url.split('/').pop());
   }
 });

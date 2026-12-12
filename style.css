@@ -78,3 +78,13 @@ thead { background: var(--soft) }
 #storageNotice { margin-top: 12px }
 @media (max-width: 680px) { .filters { grid-template-columns: repeat(2,minmax(0,1fr)) } main { padding-top: 22px } }
 @media (max-width: 370px) { .form-grid { grid-template-columns: 1fr } .compare-bar { padding: 8px } .compare-bar button { padding: .45rem } }
+.scope,.perks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scope select{width:auto;font-size:.86rem}
+.scope{margin-top:12px;gap:18px}
+.scope .check{margin:0}
+.perks span{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--green);background:var(--soft);border-radius:8px;padding:4px 7px}
+.perks svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.costbox{border-block:1px solid var(--line);padding:9px 0;font-size:.85rem;line-height:1.65}
+.costbox div{display:flex;justify-content:space-between;gap:8px}
+.costbox b{text-align:right;font-weight:600}
+.costbox div:first-child{color:var(--green)}
