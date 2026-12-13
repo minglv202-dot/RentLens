@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RentLens · Leuven rentals</title>
-  <link rel="stylesheet" href="style.css?v=051">
+  <link rel="stylesheet" href="style.css?v=070">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -25,9 +25,12 @@
     <section class="filter-panel" aria-label="Filters">
       <div class="filters">
         <label><span data-t="Search">Search</span><input id="query" type="search"></label>
-        <label><span data-t="Monthly budget (€)">Monthly budget (€)</span><input id="budget" type="number" min="1" step="1"></label>
+        <label><span data-t="Monthly budget (€)">Monthly budget (€)</span><input inputmode="numeric" id="budget" type="number" min="1" step="1"></label>
+        <button id="toggleFilters" aria-controls="extraFilters" aria-expanded="false"></button>
+        <div id="extraFilters">
         <label><span data-t="Property type">Property type</span><select id="type"></select></label>
         <label><span data-t="Bedrooms">Bedrooms</span><select id="bedrooms"></select></label>
+      </div>
       </div>
       <div class="scope"><select id="provider" aria-label="Source"><option value="" data-t="All sources">All sources</option><option>Kotwijs</option><option>Living Stone</option><option>Immoweb</option><option>Zimmo</option><option>KU Leuven</option><option>Studentcomfort</option><option>Wilgimmo</option></select><label class="check"><input id="favorites" type="checkbox"><span data-t="Favorites only">Favorites only</span></label></div>
     </section>
@@ -49,6 +52,12 @@
       <div id="sourceList" class="source-grid"></div>
     </details>
     <p id="storageNotice" class="fine" role="status" hidden></p>
+    <footer class="traffic fine">
+      <span data-t="views"></span>
+      <img id="hits" hidden height="20" alt="Hits">
+      <span hidden id="hitsError" data-t="counterUnavailable"></span>
+      <a href="https://hits.sh/privacy/" target="_blank" rel="noreferrer" data-t="counterPrivacy"></a>
+    </footer>
   </main>
   <aside id="compareBar" class="compare-bar" hidden aria-label="Compare">
     <div><strong id="compareCount"></strong><p id="compareHint" class="fine"></p></div>
@@ -60,6 +69,6 @@
     <div id="dialogContent"></div>
   </dialog>
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script type="module" src="app.js?v=060"></script>
+  <script type="module" src="app.js?v=070"></script>
 </body>
 </html>

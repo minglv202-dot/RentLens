@@ -1,4 +1,8 @@
 const copy = {
+  views:['Page views · today / total','页面浏览量 · 今日 / 累计'],
+  counterPrivacy:['Hits privacy','Hits 隐私说明'],
+  counterUnavailable:['Counter unavailable','统计暂不可用'],
+  swipe:['Swipe sideways to compare','左右滑动对比房源'],
   water:['Water','水费'],electricity:['Electricity','电费'],internet:['Internet','网费'],heating:['Heating','供暖费'],
   intro: ['Browse Leuven listings, save favorites and compare costs in one place.', '在同一个页面浏览鲁汶房源、收藏和比较费用。'],
   budgetNote: ['Budget uses known monthly costs. Confirm starting prices, extra fees and availability with the provider.', '预算按已知月费用筛选。起租价、额外费用和空房情况请向房源提供方确认。'],

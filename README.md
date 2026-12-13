@@ -59,3 +59,11 @@ rewrites the two JSON catalogs and review-queue.json. No automatic deletions.
   The workflow does not invoke that task. Forks must arrange their own review.
 * The published app reads main with a bundled fallback. Bot commits can leave
   the Pages snapshot behind. A later successful regular build refreshes it.
+
+## Mobile and page views
+
+The footer loads one public Hits counter image per production page load.
+The two numbers represent today and all-time image requests. Reloads,
+bots, blockers, caching and outages affect totals. These are not unique
+visitors. The request uses a fixed URL, no referrer and no listing data.
+Local development and automated layout checks do not increment the counter.

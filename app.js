@@ -15,7 +15,7 @@ function availability(item) {
     (label ? ' · <strong>' + label + '</strong>' : '') +
     (count ? ' (' + count + local(' 人反馈',' reports') + ')' : '') + '</p>';
 }
-import {translate} from './i18n.js?v=050';
+import {translate} from './i18n.js?v=070';
 import {sources, checked} from './resources.js?v=051';
 const leads=[];
 import {statuses, epcs, initialWeights, monthlyCost, score, saveListing} from './model.js?v=050';
@@ -132,6 +132,19 @@ function localizedControls() {
   </article>`).join('');
 }
 
+function filterLabel() {
+  const count = ['type','bedrooms','provider'].filter(id=>$(id).value).length;
+  const open = $('toggleFilters').getAttribute('aria-expanded')==='true';
+  $('toggleFilters').textContent = (open ? local('收起','Less') : local('筛选','Filters')) + (count ? ' · '+count : '');
+}
+$('toggleFilters').onclick = () => {
+  const button=$('toggleFilters');
+  const open = button.getAttribute('aria-expanded')!=='true';
+  button.setAttribute('aria-expanded',String(open));
+  document.querySelector('.filter-panel').classList.toggle('expanded',open);
+  filterLabel();
+};
+
 function visibleRows() {
   const items = filterCatalog(rows().filter(p=>!$('provider').value || p.provider?.includes($('provider').value)), {
     query: $('query').value, budget: budget(), type: $('type').value,
@@ -163,6 +176,7 @@ function card(item) {
   </article>`;
 }
 function render() {
+  filterLabel();
   const items = visibleRows();
   $('count').textContent = t('listingCount').replace('{n}', items.length)
     + (inventoryFailed ? local(' · 扩展房源加载失败',' · Extra listings unavailable') : '')
@@ -217,9 +231,9 @@ function comparison() {
   const items = rows().filter(item => selected.has(item.id));
   if (items.length < 2) return;
   const columns = items.map(facts);
-  const body = columns[0].map(([key], index) => `<tr><th scope="row">${display(key)}</th>${
+  const body = columns[0].map(([key], index) => columns.every(col=>col[index][1]==='—') ? '' : `<tr><th scope="row">${display(key)}</th>${
     columns.map(col => `<td>${esc(col[index][1])}</td>`).join('')}</tr>`).join('');
-  showDialog(t('Compare listings'), `<div class="table-wrap" tabindex="0"><table>
+  showDialog(t('Compare listings'), `<p class="fine swipe">${display('swipe')}</p><div class="table-wrap" tabindex="0"><table>
     <thead><tr><th scope="col">${display('Metric')}</th>${items.map(item => `<th scope="col">${esc(nameOf(item))}</th>`).join('')}</tr></thead>
     <tbody>${body}</tbody></table></div><p class="fine">${display('budgetNote')}</p>`);
 }
@@ -418,3 +432,14 @@ async function refreshReports() {
   render();
 }
 refreshReports();
+
+// One counter request per published page load. Never send filter or listing data.
+if (location.hostname==='minglv202-dot.github.io') {
+  const hits=$('hits');
+  hits.onload=()=>{hits.hidden=false;};
+  hits.onerror=()=>{$('hitsError').hidden=false;};
+  hits.referrerPolicy='no-referrer';
+  hits.src='https://hits.sh/minglv202-dot.github.io/RentLens.svg?view=today-total&label=PV&color=245745';
+} else {
+  document.querySelector('.traffic').hidden=true;
+}
