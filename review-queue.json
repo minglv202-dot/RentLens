@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "pending": 11,
+  "pending": 12,
   "tasks": [
     {
       "id": "imm-21960476",
@@ -43,6 +43,14 @@
       "observed": {}
     },
     {
+      "id": "regina",
+      "url": "https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/",
+      "reason": "manual",
+      "votes": 0,
+      "checked": "2026-12-12",
+      "observed": {}
+    },
+    {
       "id": "zim-KJ6VU",
       "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KJ6VU",
       "reason": "redirect",
@@ -70,14 +78,6 @@
       "id": "zim-LSXM6",
       "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LSXM6",
       "reason": "option",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "zim-LT5MO",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT5MO",
-      "reason": "redirect",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
