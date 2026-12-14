@@ -706,7 +706,7 @@
     "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWUV",
     "checked": "2026-12-13",
     "fees": 150,
-    "flag": "option",
+    "flag": "redirect",
     "features": []
   },
   {
@@ -736,7 +736,7 @@
     "checked": "2026-12-13",
     "fees": 125,
     "type": "Studio",
-    "flag": "option",
+    "flag": "redirect",
     "features": []
   },
   {

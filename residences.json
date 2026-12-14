@@ -11,9 +11,19 @@
     "area": 10,
     "bedrooms": 1,
     "url": "https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/",
-    "note": "Provider reports semester 2 (2026–27); check individual room.",
+    "note": "Availability varies; check the residence page.",
     "checked": "2026-12-12",
-    "rentChecked": "2026-12-13"
+    "rentChecked": "2026-12-13",
+    "bills": "ffff",
+    "features": [
+      "furnished",
+      "shared",
+      "kitchen"
+    ],
+    "info": [
+      "面积 10 平方米起，共用卫浴和厨房。固定附费含水电网暖，另列第二居所税 €190/年。",
+      "From 10 m² with shared bathrooms and kitchens. Fixed charges include utilities and internet. Second residence tax listed separately at €190/year."
+    ]
   },
   {
     "id": "olympus",
@@ -23,12 +33,21 @@
     "provider": "Studentcomfort",
     "rent": 595,
     "starting": true,
-    "fees": null,
-    "area": null,
+    "fees": 125,
+    "area": 13,
     "bedrooms": 1,
     "url": "https://www.studentcomfort.be/en/aanbod/blijde-inkomststraat-110-116/",
-    "note": "Provider reports semester 2 (2026–27); check individual room.",
-    "checked": "2026-12-12"
+    "note": "Availability varies; check the residence page.",
+    "checked": "2026-12-12",
+    "bills": "ffff",
+    "features": [
+      "furnished",
+      "kitchen"
+    ],
+    "info": [
+      "13 平方米房间，独立淋浴，共用厕所和厨房。每月固定附费含水电网暖，另列第二居所税 €190/年。",
+      "13 m² room with private shower, shared toilet and kitchen. Fixed charges include utilities and internet. Second residence tax listed separately at €190/year."
+    ]
   },
   {
     "id": "diest195",
@@ -58,7 +77,17 @@
     "bedrooms": 2,
     "url": "https://www.studentcomfort.be/en/aanbod/tiensevest-37-residentie-eliana/",
     "note": "Availability varies; check the residence page.",
-    "checked": "2026-12-12"
+    "checked": "2026-12-12",
+    "bills": "ffff",
+    "features": [
+      "furnished",
+      "bath",
+      "lift"
+    ],
+    "info": [
+      "项目有单间和一至两卧公寓，起价不保证适用于两卧。月附费含水电网暖和第二居所税，金额待确认。",
+      "Studios and one- or two-bedroom units. Confirm the two-bedroom rate. Monthly charges cover utilities, internet and second residence tax. Amount unconfirmed."
+    ]
   },
   {
     "id": "flint",
