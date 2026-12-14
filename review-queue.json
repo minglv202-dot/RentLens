@@ -1,96 +1,96 @@
 {
-  "date": "2026-12-13",
-  "pending": 12,
+  "date": "2026-12-14",
+  "pending": 11,
   "tasks": [
     {
-      "id": "imm-21960476",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21960476",
-      "reason": "HTTP 404",
+      "id": "hogeschool",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "imm-22003542",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22003542",
-      "reason": "HTTP 404",
+      "id": "ladeuze",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "diest195",
-      "url": "https://www.studentcomfort.be/en/aanbod/diestestraat-195c-studio/",
-      "reason": "manual",
+      "id": "ladeuze1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
-      "checked": "2026-12-12",
+      "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "eliana",
-      "url": "https://www.studentcomfort.be/en/aanbod/tiensevest-37-residentie-eliana/",
-      "reason": "manual",
+      "id": "ladeuze2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
-      "checked": "2026-12-12",
+      "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "olympus",
-      "url": "https://www.studentcomfort.be/en/aanbod/blijde-inkomststraat-110-116/",
-      "reason": "manual",
+      "id": "minder0201",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
-      "checked": "2026-12-12",
+      "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "regina",
-      "url": "https://www.studentcomfort.be/en/aanbod/residentie-regina-mundi-janseniusstraat-38/",
-      "reason": "manual",
+      "id": "minder1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
-      "checked": "2026-12-12",
+      "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "zim-KJ6VU",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KJ6VU",
+      "id": "minder2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "minder3",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "parijs",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "zim-LT5MO",
+      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT5MO",
       "reason": "redirect",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "zim-LS2BF",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LS2BF",
-      "reason": "option",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "zim-LSWUV",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LSWUV",
-      "reason": "option",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "zim-LSXM6",
-      "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/LSXM6",
-      "reason": "option",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "imm-22019086",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22019086",
+      "id": "imm-21750130",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21750130",
       "reason": "new-candidate"
     },
     {
-      "reason": "discovery",
-      "source": "Zimmo",
-      "limit": 2
+      "id": "imm-21857019",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21857019",
+      "reason": "new-candidate"
     }
   ]
 }
