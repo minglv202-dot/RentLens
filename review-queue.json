@@ -1,7 +1,15 @@
 {
-  "date": "2026-12-17",
-  "pending": 3,
+  "date": "2026-12-18",
+  "pending": 4,
   "tasks": [
+    {
+      "id": "imm-21971947",
+      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21971947",
+      "reason": "HTTP 404",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
     {
       "id": "imm-22023790",
       "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22023790",
