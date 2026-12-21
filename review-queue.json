@@ -1,48 +1,93 @@
 {
-  "date": "2026-12-20",
-  "pending": 4,
+  "date": "2026-12-21",
+  "pending": 9,
   "tasks": [
     {
-      "id": "imm-21971947",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21971947",
-      "reason": "HTTP 404",
+      "id": "hogeschool",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "imm-22023790",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22023790",
-      "reason": "HTTP 404",
+      "id": "ladeuze",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "zim-LT5MO",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT5MO",
-      "reason": "redirect",
+      "id": "ladeuze1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "zim-LT8ZL",
-      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/LT8ZL",
-      "reason": "redirect",
+      "id": "ladeuze2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {}
     },
     {
-      "id": "imm-21750130",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21750130",
+      "id": "minder0201",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "minder1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "minder2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "minder3",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "parijs",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "URLError",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "imm-21932476",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
       "reason": "new-candidate"
     },
     {
-      "id": "imm-21911531",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21911531",
+      "id": "imm-21937200",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21937200",
       "reason": "new-candidate"
+    },
+    {
+      "reason": "discovery",
+      "source": "Living Stone",
+      "limit": 2
     }
   ]
 }
