@@ -172,7 +172,11 @@
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21971947",
     "checked": "2026-12-13",
     "advance": true,
-    "rentChecked": "2026-12-17"
+    "rentChecked": "2026-12-17",
+    "info": [
+      "每月预付含水、暖及公共区域维护。电费另付，允许合租。",
+      "Monthly advance covers water, heating and common maintenance. Electricity is separate. Co-housing allowed."
+    ]
   },
   {
     "id": "imm-22052746",
@@ -768,5 +772,51 @@
     "features": [
       "bath"
     ]
+  },
+  {
+    "id": "imm-21750130",
+    "name": "Bondgenotenlaan 57 · 02.01",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1400,
+    "area": 75,
+    "bedrooms": 2,
+    "fees": 150,
+    "bills": "sss?",
+    "deposit": null,
+    "features": [
+      "terrace",
+      "bath",
+      "lift"
+    ],
+    "info": [
+      "公共费含电梯维护。水、电、燃气和网络自行签约，供暖方式待确认。",
+      "Charges include lift maintenance. Arrange water, electricity, gas and internet separately. Confirm heating type."
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21750130",
+    "checked": "2026-12-21"
+  },
+  {
+    "id": "imm-21911531",
+    "name": "Strijdersstraat 66 · 0702",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1250,
+    "area": 65,
+    "bedrooms": 1,
+    "fees": 250,
+    "bills": "???f",
+    "deposit": null,
+    "features": [
+      "bath"
+    ],
+    "info": [
+      "附费含供暖，租金含一个室外车位。原看房日期已过，请另约。",
+      "Heating is included in charges and outdoor parking in rent. Request a new viewing date."
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21911531",
+    "checked": "2026-12-21"
   }
 ]
