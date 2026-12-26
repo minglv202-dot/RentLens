@@ -1,7 +1,17 @@
 {
-  "date": "2026-12-25",
-  "pending": 0,
+  "date": "2026-12-26",
+  "pending": 1,
   "tasks": [
+    {
+      "id": "flint",
+      "url": "https://www.wilgimmo.be/en/residence/de-flint",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-12",
+      "observed": {
+        "rent": 454
+      }
+    },
     {
       "id": "imm-21932476",
       "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
