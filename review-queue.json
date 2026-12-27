@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-26",
-  "pending": 1,
+  "date": "2026-12-27",
+  "pending": 47,
   "tasks": [
     {
       "id": "flint",
@@ -13,13 +13,91 @@
       }
     },
     {
-      "id": "imm-21932476",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
-      "reason": "new-candidate"
+      "id": "hogeschool",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {
+        "rent": 1216,
+        "deposit": 1216
+      }
     },
     {
-      "id": "imm-21937200",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21937200",
+      "id": "imm-21961878",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21961878",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {
+        "rent": 1200
+      }
+    },
+    {
+      "id": "imm-22038513",
+      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {
+        "rent": 795
+      }
+    },
+    {
+      "id": "imm-22052746",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22052746",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {
+        "rent": 1500
+      }
+    },
+    {
+      "id": "imm-22053680",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680",
+      "reason": "terms-due",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {
+        "rent": 1195
+      }
+    },
+    {
+      "id": "kot-11378",
+      "url": "https://kotwijs.be/tenant/listing/11378",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "kot-11572",
+      "url": "https://kotwijs.be/tenant/listing/11572",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "kot-13884",
+      "url": "https://kotwijs.be/tenant/listing/13884",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "kot-13889",
+      "url": "https://kotwijs.be/tenant/listing/13889",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "imm-21932476",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
       "reason": "new-candidate"
     },
     {
