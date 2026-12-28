@@ -59,8 +59,8 @@
     "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680",
     "checked": "2026-12-13",
     "info": [
-      "单人附费 €195，双人 €245，家庭 €295。2027 年 2–8 月短租。",
-      "Charges €195 solo, €245 for two, €295 family. Feb–Aug 2027 only."
+      "单人附费 €195，双人 €245，家庭 €295，含公共费用、水和供暖。电和网络自理。2027 年 2 月 1 日至 8 月 31 日，不可续租。",
+      "Charges including common costs, water and heating are €195 solo, €245 for two or €295 for a family. Arrange electricity and internet separately. 1 February–31 August 2027, no renewal."
     ],
     "rentChecked": "2026-12-27"
   },
@@ -127,7 +127,11 @@
     "parking": 100,
     "epc": "A",
     "advance": true,
-    "rentChecked": "2026-12-27"
+    "rentChecked": "2026-12-27",
+    "info": [
+      "2027 年 2 月 4 日起租。€95 为公共区域和管理费预付，另须租车位。",
+      "Available 4 February 2027. The €95 advance covers communal costs and management. Parking is mandatory."
+    ]
   },
   {
     "id": "kot-11378",
@@ -197,7 +201,11 @@
     ],
     "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22052746",
     "checked": "2026-12-13",
-    "rentChecked": "2026-12-27"
+    "rentChecked": "2026-12-27",
+    "info": [
+      "2027 年 1 月 15 日起租，车库可另租。",
+      "Available 15 January 2027. Garage rental is optional."
+    ]
   },
   {
     "id": "kot-11572",
@@ -223,7 +231,7 @@
   },
   {
     "id": "imm-22038513",
-    "name": "Priester Daensstraat · 22038513",
+    "name": "Priester Daensstraat 29 · 6",
     "address": "3010 Leuven",
     "provider": "Living Stone · Immoweb",
     "type": "Apartment",
@@ -234,7 +242,8 @@
     "bills": null,
     "deposit": null,
     "features": [
-      "terrace"
+      "terrace",
+      "bath"
     ],
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
     "checked": "2026-12-13",
@@ -820,5 +829,30 @@
     "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21911531",
     "checked": "2026-12-21",
     "rentChecked": "2026-12-22"
+  },
+  {
+    "id": "imm-21932476",
+    "name": "Fonteinstraat 139 · 0601",
+    "address": "3000 Leuven",
+    "provider": "Immoweb",
+    "type": "Apartment",
+    "rent": 1395,
+    "area": 102,
+    "bedrooms": 2,
+    "fees": 180,
+    "bills": "fssf",
+    "deposit": null,
+    "features": [
+      "terrace",
+      "bath",
+      "lift"
+    ],
+    "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
+    "checked": "2026-12-28",
+    "advance": true,
+    "info": [
+      "可立即入住，优先租期至少三年。含车位和地下储藏室。预付含公共费用、水和供暖，电和网络自理。",
+      "Available immediately, preferably for at least three years. Parking and cellar included. The advance covers common costs, water and heating. Arrange electricity and internet separately."
+    ]
   }
 ]

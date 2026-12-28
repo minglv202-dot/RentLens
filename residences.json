@@ -92,18 +92,25 @@
   {
     "id": "flint",
     "name": "De Flint",
-    "address": "Leuven",
+    "address": "Andreas Vesaliusstraat 45C, Leuven",
     "type": "Student room",
     "provider": "Wilgimmo",
     "rent": 454,
     "starting": true,
-    "fees": null,
+    "fees": 0,
     "area": null,
     "bedrooms": 1,
     "url": "https://www.wilgimmo.be/en/residence/de-flint",
     "note": "Almost fully booked in source; enquire first.",
-    "checked": "2026-12-12",
-    "rentChecked": "2026-12-27"
+    "checked": "2026-12-28",
+    "rentChecked": "2026-12-27",
+    "bundle": true,
+    "includedAdvance": 35,
+    "bills": "??r?",
+    "info": [
+      "2026–27 学年 SWO 标准间限符合资格的学生。月租含网络、电视和 €35 公用事业费预付，未分项。",
+      "2026–27 SWO standard rooms have eligibility restrictions. Rent includes internet, TV and a €35 utilities advance without a breakdown."
+    ]
   },
   {
     "id": "parijs",
@@ -262,7 +269,7 @@
     "bedrooms": 1,
     "url": "https://www.kuleuven.be/residenties/apartments/overview",
     "note": "Eligibility and individual availability apply; see university conditions.",
-    "checked": "2026-12-13",
+    "checked": "2026-12-28",
     "bills": "rrrr",
     "bundle": true,
     "deposit": 1216,
