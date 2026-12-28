@@ -1,109 +1,124 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "pending": 47,
   "tasks": [
     {
-      "id": "flint",
-      "url": "https://www.wilgimmo.be/en/residence/de-flint",
-      "reason": "terms-due",
+      "id": "imm-21960476",
+      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21960476",
+      "reason": "HTTP 404",
       "votes": 0,
-      "checked": "2026-12-12",
-      "observed": {
-        "rent": 454
-      }
+      "checked": "2026-12-13",
+      "observed": {}
     },
     {
-      "id": "hogeschool",
+      "id": "imm-22003542",
+      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22003542",
+      "reason": "HTTP 404",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "ladeuze",
       "url": "https://www.kuleuven.be/residenties/apartments/overview",
       "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {
-        "rent": 1216,
-        "deposit": 1216
+        "rent": 1390,
+        "deposit": 1390,
+        "includedAdvance": 100
       }
     },
     {
-      "id": "imm-21961878",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21961878",
+      "id": "ladeuze1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
       "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {
-        "rent": 1200
+        "rent": 1445,
+        "deposit": 1445,
+        "includedAdvance": 100
       }
     },
     {
-      "id": "imm-22038513",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
+      "id": "ladeuze2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
       "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {
-        "rent": 795
+        "rent": 1445,
+        "deposit": 1445,
+        "includedAdvance": 100
       }
     },
     {
-      "id": "imm-22052746",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22052746",
+      "id": "minder0201",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
       "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {
-        "rent": 1500
+        "rent": 1465,
+        "deposit": 1465
       }
     },
     {
-      "id": "imm-22053680",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/22053680",
+      "id": "minder1",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
       "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
       "observed": {
-        "rent": 1195
+        "rent": 1150,
+        "deposit": 1150
       }
     },
     {
-      "id": "kot-11378",
-      "url": "https://kotwijs.be/tenant/listing/11378",
-      "reason": "unsupported",
+      "id": "minder2",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
-      "observed": {}
+      "observed": {
+        "rent": 1340,
+        "deposit": 1340
+      }
     },
     {
-      "id": "kot-11572",
-      "url": "https://kotwijs.be/tenant/listing/11572",
-      "reason": "unsupported",
+      "id": "minder3",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
-      "observed": {}
+      "observed": {
+        "rent": 1465,
+        "deposit": 1465
+      }
     },
     {
-      "id": "kot-13884",
-      "url": "https://kotwijs.be/tenant/listing/13884",
-      "reason": "unsupported",
+      "id": "parijs",
+      "url": "https://www.kuleuven.be/residenties/apartments/overview",
+      "reason": "terms-due",
       "votes": 0,
       "checked": "2026-12-13",
-      "observed": {}
+      "observed": {
+        "rent": 1340,
+        "deposit": 1340,
+        "includedAdvance": 155
+      }
     },
     {
-      "id": "kot-13889",
-      "url": "https://kotwijs.be/tenant/listing/13889",
-      "reason": "unsupported",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "imm-21932476",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21932476",
+      "id": "imm-21937200",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21937200",
       "reason": "new-candidate"
     },
     {
-      "reason": "discovery",
-      "source": "Living Stone",
-      "limit": 2
+      "id": "imm-21943008",
+      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21943008",
+      "reason": "new-candidate"
     }
   ]
 }
