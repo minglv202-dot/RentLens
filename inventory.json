@@ -62,7 +62,7 @@
       "单人附费 €195，双人 €245，家庭 €295，含公共费用、水和供暖。电和网络自理。2027 年 2 月 1 日至 8 月 31 日，不可续租。",
       "Charges including common costs, water and heating are €195 solo, €245 for two or €295 for a family. Arrange electricity and internet separately. 1 February–31 August 2027, no renewal."
     ],
-    "rentChecked": "2026-12-28"
+    "rentChecked": "2026-12-29"
   },
   {
     "id": "kot-13889",
@@ -127,7 +127,7 @@
     "parking": 100,
     "epc": "A",
     "advance": true,
-    "rentChecked": "2026-12-28",
+    "rentChecked": "2026-12-29",
     "info": [
       "2027 年 2 月 4 日起租。€95 为公共区域和管理费预付，另须租车位。",
       "Available 4 February 2027. The €95 advance covers communal costs and management. Parking is mandatory."
@@ -248,7 +248,7 @@
     "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3010/22038513",
     "checked": "2026-12-13",
     "epc": "C",
-    "rentChecked": "2026-12-28"
+    "rentChecked": "2026-12-29"
   },
   {
     "id": "imm-21960476",
@@ -805,7 +805,7 @@
     ],
     "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21750130",
     "checked": "2026-12-21",
-    "rentChecked": "2026-12-28"
+    "rentChecked": "2026-12-29"
   },
   {
     "id": "imm-21911531",
@@ -854,6 +854,6 @@
       "可立即入住，优先租期至少三年。含车位和地下储藏室。预付含公共费用、水和供暖，电和网络自理。",
       "Available immediately, preferably for at least three years. Parking and cellar included. The advance covers common costs, water and heating. Arrange electricity and internet separately."
     ],
-    "rentChecked": "2026-12-28"
+    "rentChecked": "2026-12-29"
   }
 ]
