@@ -1,23 +1,7 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "pending": 47,
   "tasks": [
-    {
-      "id": "imm-21960476",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/21960476",
-      "reason": "HTTP 404",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
-    {
-      "id": "imm-22003542",
-      "url": "https://www.immoweb.be/nl/zoekertje/appartement/te-huur/leuven/3000/22003542",
-      "reason": "HTTP 404",
-      "votes": 0,
-      "checked": "2026-12-13",
-      "observed": {}
-    },
     {
       "id": "ladeuze",
       "url": "https://www.kuleuven.be/residenties/apartments/overview",
@@ -111,14 +95,33 @@
       }
     },
     {
-      "id": "imm-21937200",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21937200",
-      "reason": "new-candidate"
+      "id": "zim-KARD3",
+      "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KARD3",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
     },
     {
-      "id": "imm-21943008",
-      "url": "https://www.immoweb.be/en/classified/apartment/for-rent/leuven/3000/21943008",
-      "reason": "new-candidate"
+      "id": "zim-KDBF5",
+      "url": "https://www.zimmo.be/nl/heverlee-3001/te-huur/appartement/KDBF5",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "id": "zim-KG0JT",
+      "url": "https://www.zimmo.be/nl/leuven-3000/te-huur/appartement/KG0JT",
+      "reason": "unsupported",
+      "votes": 0,
+      "checked": "2026-12-13",
+      "observed": {}
+    },
+    {
+      "reason": "discovery",
+      "source": "Living Stone",
+      "limit": 2
     }
   ]
 }
