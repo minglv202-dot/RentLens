@@ -103,7 +103,7 @@
     "url": "https://www.wilgimmo.be/en/residence/de-flint",
     "note": "Almost fully booked in source; enquire first.",
     "checked": "2026-12-28",
-    "rentChecked": "2026-12-31",
+    "rentChecked": "2027-01-01",
     "bundle": true,
     "includedAdvance": 35,
     "bills": "??r?",
@@ -144,7 +144,7 @@
       "水电暖预付款按实际用量在退租时结算，多退少补。适合有 1–2 个孩子的家庭，4 号公寓限 1 个孩子。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "Water, power and heating are reconciled against usage at move-out. For families with 1–2 children (one in unit 4). 3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "ladeuze",
@@ -176,7 +176,7 @@
       "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "minder1",
@@ -202,7 +202,7 @@
       "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "minder2",
@@ -228,7 +228,7 @@
       "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "minder3",
@@ -254,7 +254,7 @@
       "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "hogeschool",
@@ -281,7 +281,7 @@
       "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。一间卧室，另有开放式工作区。",
       "3–11 months. Common area cleaning included. Shared laundry costs extra. One bedroom plus an open workspace."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "ladeuze1",
@@ -313,7 +313,7 @@
       "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "ladeuze2",
@@ -345,7 +345,7 @@
       "电费和冷热水预付款在退租时按用量结算，供暖和网络已含。租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "Electricity and hot/cold water reconciled at move-out. Heating and internet included. 3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   },
   {
     "id": "minder0201",
@@ -371,6 +371,6 @@
       "租期 3–11 个月。含公共区域清洁，共用洗衣和烘干另付。",
       "3–11 months. Common area cleaning included. Shared laundry costs extra."
     ],
-    "rentChecked": "2026-12-31"
+    "rentChecked": "2027-01-01"
   }
 ]
